@@ -1,0 +1,195 @@
+{
+  "protocol_version": 1,
+  "frozen": "2026-12-20",
+  "status": "Frozen before any stage-3 validation run or stage-4 test run. Changes only by a dated, logged amendment made before the stage it affects; never after looking at final test results.",
+  "amendments": [
+    {
+      "id": 1,
+      "date": "2026-12-20",
+      "approved_by": "user, before any stage-3 or stage-4 run",
+      "affects": "stage 3 (proxy validation)",
+      "change": "proxy_validation.generator_version 2 -> 3: synthetic defects are placed on every object at least 10% the size of the largest (minimum 50 px) instead of only the largest object; placement text extended accordingly. Nothing else changed.",
+      "reason": "Training normals show several objects per image in candle (4), capsules (14-17), macaroni1 (4) and macaroni2 (3-4); generator v2 put every defect on one object (for capsules 1-4% of the image), making the proxy unrepresentative for 4 of 12 categories.",
+      "evidence_seen": "object counts in training images and previews of generated defects only; no model output, no validation or test result existed",
+      "original": "protocol/protocol_v1_frozen_2026-12-20.json, SHA-256 579ad79652dc3ad9fb5157d6fa0902aa814195e9b755cd5e8c082a3d649ce622",
+      "record": "protocol/AMENDMENT_1.md"
+    },
+    {
+      "id": 2,
+      "date": "2026-12-20",
+      "approved_by": "user (delegated stage-3 efficiency decisions: reduce redundant candidates; document and version any protocol change), before any stage-3 fit",
+      "affects": "stage 3 (proxy validation) only",
+      "change": "(1) candidates reduced from 12 fits and 20 candidates per category to 6 fits and 9 candidates: PaDiM keeps baseline and wrn50_dims100 (dims200 dropped); PatchCore R18 keeps neighbourhood 3 and 5 at coreset 0.1 (coreset 0.01 dropped); PatchCore WRN50 keeps only its standard configuration, neighbourhood 3 and coreset 0.1; both image scorings stay wherever a bank is fitted; CAE unchanged. (2) memory rules added: each stage-3 GPU or metric step starts only if free system commit is at least its estimated peak plus 1000 MB, waiting up to 20 min and otherwise stopping the run without starting it; the run also stops after any memory failure. (3) proxy caveat extended with two known limitations of generator v3; the generator, its version and the proxy sets are unchanged. Selection rule, metrics, thresholds, bootstrap, seeds, baselines and final-test rules are unchanged.",
+      "reason": "(1) efficiency without losing the comparison: every family keeps its baseline; the dropped options are the least able to change a selection (coreset 0.01 is a speed option that the selection rule cannot pick on accuracy; dims200 is expected to change S little and needs 7.4 GB of checkpoints and the block-wise fit whose memory missed its target in review); WRN50 PatchCore is the secondary family by the user's earlier instruction. Estimated 6.6 h and 25.6 GB before, 4.4 h and 11.6 GB after. (2) the user's instruction not to start a job below a safe commit level; the review found the 5000 MB gate was checked only once. (3) findings isolation_proxy-1 and -2 of the stage-3 review, confirmed by its verifier; of two alternative foreground rules tried on held-out normals, one failed on capsules and the other (a plane-fitted background) fixed capsules but changed other categories' foregrounds, so adopting it would need generator v4, rebuilt proxies and every proxy check repeated, beyond the user's instruction to fix only critical issues.",
+      "evidence_seen": "trial timings and memory (cost estimates), the stage-3 code review and foreground statistics of held-out training normals only; no stage-3 model had been fitted and no proxy or test result of any candidate existed",
+      "previous": "protocol/protocol_v2_amendment1_2026-12-20.json, SHA-256 cbdd99f6d3b925e012f24aa41dc0b22e7a345487fbb080f91cc1b1ebf3bf7276",
+      "original": "protocol/protocol_v1_frozen_2026-12-20.json, SHA-256 579ad79652dc3ad9fb5157d6fa0902aa814195e9b755cd5e8c082a3d649ce622",
+      "record": "protocol/AMENDMENT_2.md"
+    },
+    {
+      "id": 3,
+      "date": "2026-12-20",
+      "approved_by": "user, before any stage-3 fit or stage-4 test run",
+      "affects": "stage 3 (proxy validation) and stage 4 scope (final test)",
+      "change": "Scope reduced from 72 fits (6 fits x 12 categories, 108 candidate evaluations) across CAE, PaDiM, PatchCore R18, and PatchCore WRN50 to exactly 12 fits (1 fit per category across all 12 VisA categories, 12 evaluations) using only PatchCore ResNet18 p3_r0.1 (layers=['layer2', 'layer3'], neighbourhood=3, coreset_ratio=0.1, image_scoring='nn'). All other methods and configurations (CAE, PaDiM baseline, PaDiM wrn50_dims100, PatchCore R18 p5_r0.1, PatchCore WRN50 p3_r0.1, and PatchCore reweighted image scoring) are removed from stage 3 and stage 4. Resource limits, memory gates, preprocessing, metrics, thresholds, bootstrap, seeds, generator v3, proxy caveats, and test-data isolation rules remain unchanged.",
+      "reason": "Project direction finalized on a single lightweight PatchCore ResNet18 p3_r0.1 model across all 12 VisA categories to prioritize completion, scientific correctness, data isolation, and system resource feasibility under constrained Windows system commit.",
+      "evidence_seen": "trial timings and memory estimates, project state audit, and system commit availability only; no stage-3 model has been fitted and no stage-3 proxy or stage-4 test result exists",
+      "previous": "protocol/protocol_v3_amendment2_2026-12-20.json, SHA-256 339f360a198ea1fd2f2e10729c9bc8485c6944afd713bebbf9036570aa36fb97",
+      "original": "protocol/protocol_v1_frozen_2026-12-20.json, SHA-256 579ad79652dc3ad9fb5157d6fa0902aa814195e9b755cd5e8c082a3d649ce622",
+      "record": "protocol/AMENDMENT_3.md"
+    },
+    {
+      "id": 4,
+      "date": "2026-12-20",
+      "approved_by": "user: \"Approve Option A config change and amendment 4, defer E1\" (2026-12-20), before any stage-4 run; executing stage 4 still requires a separate explicit approval",
+      "affects": "stage 4 procedure and one configuration key set; no metric, threshold, model setting, data split or selection changes",
+      "change": "(1) Option A: stage 4 scores the 12 frozen stage-3 PatchCore ResNet18 p3_r0.1_nn checkpoints (checkpoints/validation/patchcore_r18/p3_r0.1/<category>.pt; SHA-256 in protocol/stage4_frozen_checkpoints.sha256) on the official test set into results_final/ without refitting; 'fresh runs' in final_test.categories means fresh scoring of these frozen models with run.py; the checkpoints are copied (not moved) to checkpoints/final/patchcore_r18/ with hashes verified before and after. (2) src/config.py METHODS['patchcore_r18'] gains 'neighbourhood': 3 and 'image_scoring': 'nn', PatchCore's defaults, so run.py's config equals the stage-3 checkpoint config; no computation changes; code fingerprint e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780 -> 73e954f58d5d859617170f9e6327250278bc962fbc66168d34a9524caec9d85b; test suite 73 passed. (3) Stage-4 memory rule: run.py has no commit gate, so free system commit >= 5000 MB is checked manually immediately before the start (6000 MB advisable), with heavy applications closed and the system monitor running. (4) Equivalence check: before any test metric is read, each category's held-out normal image scores from stage 4 are compared with the label-0 scores of its stage-3 proxy_scores.npz (same images, same model); a maximum absolute difference above 1e-4 is recorded as a deviation and investigated, never answered by refitting. (5) Experiment E1 (reports/NEXT_EXPERIMENT_PROPOSAL.md) is deferred: it does not run before stage 4; any later E1 work is proxy-only and exploratory and never supports a test-performance claim. (6) Reporting scope D-01 (reports/DECISION_STAGE4_SCOPE.md) is binding: single-method evaluation, no method-comparison claims, published results only as context with the setup differences stated. (7) Test runs before stage 4 exclude the dataset tests that read test-split metadata or masks (the needs_visa tests in tests/test_data.py).",
+      "reason": "The protocol named stage-4 'fresh runs' while the user chose to evaluate exactly the proxy-validated models (Option A); run.py refused those checkpoints because two default-valued keys were missing from METHODS; run.py lacks the stage-3 commit gate; E1 would need new code and about 3.5 h and rests on a proxy with recorded validity limits.",
+      "evidence_seen": "code reading, stage-3 records, checkpoint hashes and system state; no test image was scored and no stage-4 result exists. Disclosed deviation DEV-01 (reports/DEVIATION_LOG.md): the 73-test run included tests/test_data.py, which parsed the split CSV including test labels (asserting the published counts), checked that test files exist, read the pcb3 annotations and decoded 5 pipe_fryum test-anomaly masks; no model processed any test image and no metric was computed",
+      "previous": "protocol/protocol_v4_amendment3_2026-12-20.json, SHA-256 0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45",
+      "original": "protocol/protocol_v1_frozen_2026-12-20.json, SHA-256 579ad79652dc3ad9fb5157d6fa0902aa814195e9b755cd5e8c082a3d649ce622",
+      "checkpoint_manifest": "protocol/stage4_frozen_checkpoints.sha256, SHA-256 2bc4dc5b35a0211b8799c428096bfd790684966ef2561a971a082488ca882aa2",
+      "record": "protocol/AMENDMENT_4.md"
+    }
+  ],
+  "dataset": {
+    "name": "VisA",
+    "split": "split_csv/1cls.csv (official one-class split, unchanged)",
+    "categories": ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4", "pipe_fryum"],
+    "image_size": 256,
+    "image_resize": "Pillow bilinear straight to 256x256 (no centre crop)",
+    "mask_binarisation": "any nonzero value is a defect (VisA masks store instance ids 0..8)",
+    "mask_resize": "nearest neighbour to 256x256",
+    "evaluation_resolution": 256
+  },
+  "data_roles": {
+    "fit": "official training normals minus the held-out subset (90%, seed 0); the only data any model is fitted on",
+    "heldout": "10% of the official training normals (seed 0, src/data.split_train_val); never used for fitting; used for thresholds and as the base of the proxy validation set",
+    "proxy_validation": "held-out normals plus synthetic defects made from them (src/synthetic.py); used only for stage-3 model selection; a proxy, not real validation data",
+    "test": "official test split; used once, in stage 4, to evaluate frozen configurations; never used to choose anything"
+  },
+  "result_sets": {
+    "trial": {"location": "results/", "categories": ["pipe_fryum", "pcb3"], "note": "trial of 2026-12-20 with the baseline settings; its test results were viewed before this protocol was frozen and were not used for any selection; kept unchanged and reported only as trial results"},
+    "validation": {"location": "results_validation/", "note": "stage 3: proxy-validation metrics of every candidate on every category"},
+    "final_test": {"location": "results_final/", "note": "stage 4: one fresh run of every frozen configuration on all 12 categories with the frozen code"}
+  },
+  "test_categories_already_seen": ["pipe_fryum", "pcb3"],
+  "test_categories_untouched": ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb4"],
+  "thresholds": {
+    "image": "99th percentile (numpy linear interpolation) of the held-out normal image scores",
+    "pixel": "99th percentile of the held-out normal images' maximum anomaly-map values",
+    "rule": "anomalous when value > threshold, compared in float64",
+    "source": "held-out normals only, for validation and test alike"
+  },
+  "metrics": {
+    "primary": {
+      "detection": "image AUROC, mean over categories",
+      "localisation": "AUPRO up to FPR 0.3, mean over categories"
+    },
+    "secondary": ["image AP", "pixel AP", "pixel AUROC", "image and pixel F1, precision, recall at the held-out thresholds", "inference latency, peak GPU and commit memory"],
+    "aupro": {
+      "fpr_limit": 0.3,
+      "regions": "8-connected components of each image's 256x256 (nearest-resized) ground-truth mask; each region weighted equally",
+      "fpr_denominator": "all defect-free pixels of all evaluated images",
+      "normalisation": "area up to the limit (linear interpolation at the limit) divided by 0.3",
+      "justification": "In the completed review, a full-resolution reference AUPRO (maps upsampled to original size, regions at full resolution) showed that both 256-px region definitions (components of the 256-px mask; full-resolution regions carried to 256 px) approximate the reference with biases in opposite directions; the 256-px-components definition kept the reference's two-category ranking while the alternative did not. It is the common reduced-resolution convention and uses the same code path for proxy and test. VisA instance ids are not the standard definition (official tools binarise masks).",
+      "sensitivity_analysis": "stage 5 also reports a full-resolution reference AUPRO per method and category (CPU, from saved maps; session_2026-12-20/review_resumed/checks/verify-metrics/v_aupro.py method), as a secondary column",
+      "interpretation": "AUPRO differences below about 0.01 are within the 256-px resolution effect and are not interpreted as real differences"
+    }
+  },
+  "proxy_validation": {
+    "generator": "src/synthetic.py",
+    "generator_version": 3,
+    "seed": 0,
+    "per_heldout_image": 2,
+    "defect_families": ["scratch", "spot", "texture", "cutpaste", "missing"],
+    "family_assignment": "cycled over held-out images so each family is used about equally often",
+    "area_px_at_256": [12, 1600],
+    "min_pixel_change": 3,
+    "min_mean_change": 10,
+    "placement": "centred on the object, confined to the object's foreground widened by 2 px; in multi-object images on any object at least 10% the size of the largest (amendment 1)",
+    "masks": "exactly the single 8-connected region of changed pixels; every other pixel unchanged",
+    "evaluated_with": "the same metric code as the test set (src/metrics.py) and the same AUPRO regions",
+    "caveat": "Synthetic defects are a validation proxy, not a substitute for real validation data. Proxy rankings may not transfer to real defects; after stage 4 the rank agreement between proxy and test is reported as a diagnostic only. Known limitations of generator v3, recorded by amendment 2 (generator unchanged): (a) capsules: an illumination gradient across the background inflates the border-based threshold, so the foreground covers only about a third of the capsule area (mostly the darker cores) and 6 of 54 held-out images fall back to whole-image placement, leaving 9-18 of the 108 capsules defects mostly off the capsules; (b) the colour-distance foreground includes cast shadows (fryum, macaroni2, pcb3) and, for fryum, the background seen through the holes, so about a fifth of the defects in those three categories lie mostly on shadow or background pixels. Every candidate of a category is scored on the same proxy images, so these affect all candidates alike, but those four categories' proxy terms are less representative of real defects."
+  },
+  "candidates": {
+    "note": "Fixed single-model configuration authorized by amendment 3 (before any stage-3 fit or proxy result): PatchCore ResNet18 p3_r0.1 (layers=['layer2', 'layer3'], neighbourhood=3, coreset_ratio=0.1, image_scoring='nn'), 1 fit per category x 12 VisA categories = 12 fits total.",
+    "padim": [],
+    "patchcore_r18": {
+      "grid": {"neighbourhood": [3], "coreset_ratio": [0.1], "image_scoring": ["nn"]},
+      "baseline": {"neighbourhood": 3, "coreset_ratio": 0.1, "image_scoring": "nn"},
+      "stage3_code": "layers=['layer2', 'layer3'] (384 dims), neighbourhood=3 (3x3 local average pooling, stride 1, same padding), coreset_ratio=0.1, image_scoring='nn' (max patch score)"
+    },
+    "patchcore_wrn50": {
+      "grid": {"neighbourhood": [], "coreset_ratio": [], "image_scoring": []},
+      "baseline": {"neighbourhood": 3, "coreset_ratio": 0.1, "image_scoring": "nn"}
+    },
+    "cae": [],
+    "fixed_choices": ["PatchCore ResNet18 p3_r0.1 only (layers=['layer2', 'layer3'], neighbourhood=3, coreset_ratio=0.1, image_scoring='nn')", "thresholds and metric definitions as above", "no per-category settings"],
+    "excluded_for_memory": ["inputs larger than 256", "coreset 0.25 for WRN50", "PaDiM WRN50 with 550 dims"],
+    "dropped_by_amendment_2": ["padim dims200", "patchcore_r18 coreset 0.01 (p3_r0.01, p5_r0.01)", "patchcore_wrn50 p3_r0.01, p5_r0.1, p5_r0.01"],
+    "dropped_by_amendment_3": ["padim (baseline, wrn50_dims100)", "patchcore_wrn50 (p3_r0.1)", "cae (baseline, latent64)", "patchcore_r18 p5_r0.1", "patchcore_r18 reweighted image scoring"]
+  },
+  "selection_rule": {
+    "unit": "one setting per method family, chosen across all 12 categories (never per category)",
+    "proxy_score": "S = 0.5 * proxy image AUROC + 0.5 * proxy AUPRO@0.3 per category; family score = mean of S over the 12 categories",
+    "replace_baseline_only_if": "the paired bootstrap 95% interval of (candidate mean S - baseline mean S), resampling proxy images within categories (B = 2000, same method as below), lies entirely above 0",
+    "if_several_qualify": "highest mean S; within 0.002 of each other, the one with lower median inference latency",
+    "otherwise": "keep the baseline",
+    "uses": "proxy validation only; the trial test results and any test data are never used"
+  },
+  "final_test": {
+    "configurations": "PatchCore ResNet18 p3_r0.1 only (amended by amendment 3; requires explicit user approval before starting stage 4)",
+    "categories": "all 12, fresh runs with the frozen code into results_final/ (trial results are not reused)",
+    "runs": "one pass; no setting, threshold or method choice may change after any final test result is seen",
+    "memory_failures": "recorded; a changed setting needed to run a job is reported as a deviation for that job",
+    "models": "Option A (amendment 4): the 12 frozen stage-3 checkpoints listed in protocol/stage4_frozen_checkpoints.sha256, scored without refitting; fresh runs = fresh scoring into results_final/",
+    "equivalence_check": "held-out normal scores of each category must match the stage-3 proxy label-0 scores within 1e-4, checked before any test metric is read; otherwise a recorded deviation (amendment 4)",
+    "experiment_e1": "deferred (amendment 4): not run before stage 4; later E1 work is proxy-only and exploratory"
+  },
+  "reporting": {
+    "scope": "decision D-01 (reports/DECISION_STAGE4_SCOPE.md, amendment 4): single-method evaluation of PatchCore ResNet18 p3_r0.1_nn; no method-comparison claims; published results only as context with stated setup differences; trial results kept separate",
+    "per_category": "every metric with its 95% bootstrap interval",
+    "overall": ["mean over all 12 categories with 95% interval", "mean over the 10 untouched categories with 95% interval"],
+    "robustness": "a conclusion is stated only if the 12-category and 10-category results agree; otherwise both are reported and the conclusion is marked not robust",
+    "labels": "trial, proxy-validation and final-test results are kept in separate sections and never mixed in one table",
+    "strongest_method": "highest mean primary metric (detection and localisation separately); called strongest only if the paired 95% interval of its difference from the runner-up excludes 0, otherwise reported as statistically tied",
+    "post_hoc": "any analysis decided after seeing final test results is labelled exploratory"
+  },
+  "bootstrap": {
+    "implementation": "src/bootstrap.py",
+    "resamples": 2000,
+    "seed": "numpy SeedSequence([0, category index]) per category",
+    "unit": "whole images, with replacement, within each category, stratified by label (normal and anomalous counts fixed)",
+    "pairing": "the same resampled indices for every method of a category",
+    "interval": "percentile, 2.5th to 97.5th",
+    "category_mean": "per-resample mean over categories",
+    "thresholds": "held fixed (from held-out normals); intervals reflect test-sampling variability only, not threshold or training-seed variability",
+    "pixel_metrics": "per-image histograms over quantile bin edges (negatives, positives, negatives overlapping the positive range; 16384 per class, refined 4x once if needed); validated before use against exact metrics with unit weights and two resamples (explicitly duplicated datasets), tolerance 1e-4",
+    "point_estimates": "always the exact metrics from src/metrics.py"
+  },
+  "reproducibility": {
+    "seeds": {"split_and_models": 0, "proxy_generator": 0, "bootstrap": 0},
+    "provenance": "SHA-256 of run.py + src/**/*.py and of this file recorded in every inference.json and metrics.json (src/provenance.py)",
+    "settings": "full method settings saved in every result and checkpoint",
+    "environment": "requirements.txt plus versions recorded per job",
+    "nondeterminism": "cuDNN is not forced deterministic; small run-to-run differences are possible and are bounded by an optional seed study",
+    "optional_seed_study": "3 seeds of the random parts (PaDiM channels, PatchCore projection and start points, CAE initialisation and batches) in stage 4, reported separately from the bootstrap, never used for selection; run only if approved"
+  },
+  "memory_rules": [
+    "one GPU job at a time; no other torch process while a job runs",
+    "OPENBLAS_NUM_THREADS=1 for every step",
+    "check free system commit >= about 5000 MB before stage 3 or 4 starts",
+    "a memory failure is recorded and never retried with identical settings",
+    "stage 3: each GPU or metric step starts only if free system commit is at least its estimated peak (preflight estimate) plus 1000 MB; the driver waits up to 20 min, then stops the run without starting the step (recorded as not started, not as a memory failure) (amendment 2)",
+    "stage 3: the run stops after any memory failure, so the cause is recorded before another job starts (amendment 2)",
+    "stage 4: run.py has no commit gate; free system commit >= 5000 MB (6000 MB advisable) is checked manually immediately before the start, heavy applications closed, system monitor running (amendment 4)"
+  ],
+  "prohibited": [
+    "tuning any hyperparameter or threshold on test results",
+    "choosing methods or variants after seeing final test results",
+    "per-category settings",
+    "rerunning the final test with changed settings, except a documented memory-failure deviation",
+    "using VisA 2-class splits (their anomalies overlap the 1-class test set)"
+  ]
+}

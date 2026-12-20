@@ -1,0 +1,13 @@
+Stage-5 diagnostic (2026-12-20): why full-resolution and 256-px AUPRO differ, chewinggum vs two controls.
+Method (inline script, run once): for each test anomaly, label 8-connected regions of the full-resolution mask and
+of the cached 256-px mask (asserted equal to src.data.load_mask, the protocol's mask preprocessing); count how many
+256-px regions each full-resolution region maps to; overlap of each full-resolution region with pixels above the
+70th percentile of the 256-px normal-pixel scores (roughly the FPR 0.3 operating point), using bilinear upsampling.
+
+chewinggum: full-res regions 217 (median 1085 px), 256-px regions 382 (median 3 px); full-res regions that split into >1 256-px region: 62 (max 13); that vanish at 256: 38; mean full-res region overlap at FPR~0.3 thr: 0.829 (regions >1 fragment: 0.975, single: 0.892)
+candle: full-res regions 714 (median 9 px), 256-px regions 317 (median 3 px); full-res regions that split into >1 256-px region: 17 (max 4); that vanish at 256: 348; mean full-res region overlap at FPR~0.3 thr: 0.994 (regions >1 fragment: 1.000, single: 0.991)
+pcb3: full-res regions 280 (median 534 px), 256-px regions 289 (median 20 px); full-res regions that split into >1 256-px region: 27 (max 7); that vanish at 256: 20; mean full-res region overlap at FPR~0.3 thr: 0.999 (regions >1 fragment: 0.989, single: 1.000)
+
+Interpretation: in chewinggum, well-detected full-resolution regions fragment into many tiny 256-px regions that
+each count equally in the 256-px AUPRO, which raises it (0.844) relative to the full-resolution reference (0.725).
+This is the region-fragmentation effect documented in protocol/EVALUATION_PROTOCOL.md section 4.

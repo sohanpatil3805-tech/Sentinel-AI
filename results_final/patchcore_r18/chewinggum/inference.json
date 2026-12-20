@@ -1,0 +1,106 @@
+{
+  "method": "patchcore_r18",
+  "category": "chewinggum",
+  "primary_variant": "default",
+  "variants": [
+    "default"
+  ],
+  "config": {
+    "kind": "patchcore",
+    "backbone": "resnet18",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "coreset_ratio": 0.1,
+    "proj_dim": 128,
+    "n_start": 10,
+    "batch_size": 8,
+    "nn_chunk_mb": 64,
+    "neighbourhood": 3,
+    "image_scoring": "nn"
+  },
+  "protocol": {
+    "split_csv": "split_csv/1cls.csv",
+    "image_size": 256,
+    "val_fraction": 0.1,
+    "threshold_quantile": 0.99,
+    "pro_fpr_limit": 0.3,
+    "blur_sigma": 4.0,
+    "seed": 0
+  },
+  "data": {
+    "n_fit": 408,
+    "n_val": 45,
+    "n_test": 150,
+    "n_test_anomalous": 100
+  },
+  "val_map_median": {
+    "default": 1.0546945333480835
+  },
+  "fit": {
+    "n_train": 408,
+    "patches_total": 417792,
+    "bank_patches": 41779,
+    "dim": 384,
+    "bank_mb": 61.2,
+    "grid": [
+      32,
+      32
+    ],
+    "extract_seconds": 0.96,
+    "coreset_seconds": 37.45,
+    "gather_seconds": 0.58,
+    "seconds": 38.99,
+    "ram_peak_mb": 1689.3,
+    "commit_peak_mb": 2445.2,
+    "system_ram_available_min_mb": 5188.7,
+    "system_commit_available_min_mb": 3406.8,
+    "gpu_peak_allocated_mb": 208.6,
+    "gpu_peak_reserved_mb": 244.0,
+    "loaded_from_checkpoint": true
+  },
+  "resources": {
+    "val": {
+      "seconds": 0.779,
+      "ram_peak_mb": 1359.8,
+      "commit_peak_mb": 2137.5,
+      "system_ram_available_min_mb": 6522.8,
+      "system_commit_available_min_mb": 4753.0,
+      "gpu_peak_allocated_mb": 235.5,
+      "gpu_peak_reserved_mb": 300.0
+    },
+    "test": {
+      "seconds": 2.004,
+      "ram_peak_mb": 1392.0,
+      "commit_peak_mb": 2294.8,
+      "system_ram_available_min_mb": 6483.2,
+      "system_commit_available_min_mb": 4596.5,
+      "gpu_peak_allocated_mb": 211.6,
+      "gpu_peak_reserved_mb": 240.0,
+      "batch_size": 1,
+      "latency_ms_median": 12.992149999263347,
+      "latency_ms_p95": 14.288650001981296,
+      "latency_ms_mean": 13.26797866660248
+    },
+    "model_mb": 61.2,
+    "baseline_commit_mb": 1107.0,
+    "process_peak_ram_mb": 1392.4,
+    "process_peak_commit_mb": 2295.4
+  },
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "numpy": "2.5.5"
+  },
+  "provenance": {
+    "code_sha256": "73e954f58d5d859617170f9e6327250278bc962fbc66168d34a9524caec9d85b",
+    "code_files": 23,
+    "protocol_sha256": "ca80b34f799dc635b7b319362ffa3cd82dab1da6102f53d4db3003dadc0415b0"
+  },
+  "started": "2026-12-20 14:43:17",
+  "finished": "2026-12-20 14:43:21"
+}

@@ -1,0 +1,135 @@
+[cache] decoding 1100 images of candle to 256x256
+
+===== patchcore_r18 / candle =====
+[    0.2s] [patchcore_r18/candle] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1105 MB after loading CUDA; system commit free 5796 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.4s] [patchcore_r18/candle] data: 810 fit / 90 held-out normal / 200 test (100 anomalous)
+[    2.1s] [patchcore_r18/candle] loaded fitted model from checkpoints\final\patchcore_r18\candle.pt
+[   10.4s] [patchcore_r18/candle] test pass: 200 images, median 26.3 ms/image; GPU peak 300 MB reserved
+[   10.4s] [patchcore_r18/candle] saved predictions; process peak RAM 1506 MB, peak commit 2413 MB
+[patchcore_r18/candle] [default] image AUROC 0.9637 AP 0.9673 F1 0.7904 | pixel AUROC 0.9894 AP 0.2117 AUPRO 0.9486 F1 0.2762
+===== patchcore_r18 / candle: ok in 16s
+[figure] results_final\figures\candle.png
+[cache] decoding 702 images of capsules to 256x256
+
+===== patchcore_r18 / capsules =====
+[    0.1s] [patchcore_r18/capsules] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1107 MB after loading CUDA; system commit free 5789 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/capsules] data: 488 fit / 54 held-out normal / 160 test (100 anomalous)
+[    1.5s] [patchcore_r18/capsules] loaded fitted model from checkpoints\final\patchcore_r18\capsules.pt
+[    5.3s] [patchcore_r18/capsules] test pass: 160 images, median 15.8 ms/image; GPU peak 252 MB reserved
+[    5.4s] [patchcore_r18/capsules] saved predictions; process peak RAM 1415 MB, peak commit 2326 MB
+[patchcore_r18/capsules] [default] image AUROC 0.7212 AP 0.8542 F1 0.5972 | pixel AUROC 0.9744 AP 0.5656 AUPRO 0.7004 F1 0.5777
+===== patchcore_r18 / capsules: ok in 11s
+[figure] results_final\figures\capsules.png
+[cache] decoding 600 images of cashew to 256x256
+
+===== patchcore_r18 / cashew =====
+[    0.1s] [patchcore_r18/cashew] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1108 MB after loading CUDA; system commit free 5791 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/cashew] data: 405 fit / 45 held-out normal / 150 test (100 anomalous)
+[    1.4s] [patchcore_r18/cashew] loaded fitted model from checkpoints\final\patchcore_r18\cashew.pt
+[    4.4s] [patchcore_r18/cashew] test pass: 150 images, median 12.7 ms/image; GPU peak 240 MB reserved
+[    4.4s] [patchcore_r18/cashew] saved predictions; process peak RAM 1393 MB, peak commit 2296 MB
+[patchcore_r18/cashew] [default] image AUROC 0.9530 AP 0.9767 F1 0.7654 | pixel AUROC 0.9895 AP 0.5847 AUPRO 0.9301 F1 0.5945
+===== patchcore_r18 / cashew: ok in 9s
+[figure] results_final\figures\cashew.png
+[cache] decoding 603 images of chewinggum to 256x256
+
+===== patchcore_r18 / chewinggum =====
+[    0.1s] [patchcore_r18/chewinggum] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1107 MB after loading CUDA; system commit free 5795 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/chewinggum] data: 408 fit / 45 held-out normal / 150 test (100 anomalous)
+[    1.4s] [patchcore_r18/chewinggum] loaded fitted model from checkpoints\final\patchcore_r18\chewinggum.pt
+[    4.4s] [patchcore_r18/chewinggum] test pass: 150 images, median 13.0 ms/image; GPU peak 240 MB reserved
+[    4.5s] [patchcore_r18/chewinggum] saved predictions; process peak RAM 1392 MB, peak commit 2295 MB
+[patchcore_r18/chewinggum] [default] image AUROC 0.9926 AP 0.9967 F1 0.9637 | pixel AUROC 0.9877 AP 0.5967 AUPRO 0.8443 F1 0.2692
+===== patchcore_r18 / chewinggum: ok in 9s
+[figure] results_final\figures\chewinggum.png
+[cache] decoding 600 images of fryum to 256x256
+
+===== patchcore_r18 / fryum =====
+[    0.1s] [patchcore_r18/fryum] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1107 MB after loading CUDA; system commit free 5779 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/fryum] data: 405 fit / 45 held-out normal / 150 test (100 anomalous)
+[    1.6s] [patchcore_r18/fryum] loaded fitted model from checkpoints\final\patchcore_r18\fryum.pt
+[    4.6s] [patchcore_r18/fryum] test pass: 150 images, median 13.0 ms/image; GPU peak 240 MB reserved
+[    4.6s] [patchcore_r18/fryum] saved predictions; process peak RAM 1392 MB, peak commit 2294 MB
+[patchcore_r18/fryum] [default] image AUROC 0.9216 AP 0.9643 F1 0.7578 | pixel AUROC 0.9643 AP 0.4645 AUPRO 0.8498 F1 0.4573
+===== patchcore_r18 / fryum: ok in 10s
+[figure] results_final\figures\fryum.png
+[cache] decoding 1100 images of macaroni1 to 256x256
+
+===== patchcore_r18 / macaroni1 =====
+[    0.1s] [patchcore_r18/macaroni1] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1106 MB after loading CUDA; system commit free 5773 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/macaroni1] data: 810 fit / 90 held-out normal / 200 test (100 anomalous)
+[    1.6s] [patchcore_r18/macaroni1] loaded fitted model from checkpoints\final\patchcore_r18\macaroni1.pt
+[    9.8s] [patchcore_r18/macaroni1] test pass: 200 images, median 26.9 ms/image; GPU peak 300 MB reserved
+[    9.8s] [patchcore_r18/macaroni1] saved predictions; process peak RAM 1506 MB, peak commit 2349 MB
+[patchcore_r18/macaroni1] [default] image AUROC 0.9345 AP 0.9330 F1 0.2906 | pixel AUROC 0.9899 AP 0.0882 AUPRO 0.9421 F1 0.1493
+===== patchcore_r18 / macaroni1: ok in 15s
+[figure] results_final\figures\macaroni1.png
+[cache] decoding 1100 images of macaroni2 to 256x256
+
+===== patchcore_r18 / macaroni2 =====
+[    0.1s] [patchcore_r18/macaroni2] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1107 MB after loading CUDA; system commit free 5843 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/macaroni2] data: 810 fit / 90 held-out normal / 200 test (100 anomalous)
+[    1.5s] [patchcore_r18/macaroni2] loaded fitted model from checkpoints\final\patchcore_r18\macaroni2.pt
+[    9.7s] [patchcore_r18/macaroni2] test pass: 200 images, median 26.8 ms/image; GPU peak 300 MB reserved
+[    9.8s] [patchcore_r18/macaroni2] saved predictions; process peak RAM 1506 MB, peak commit 2415 MB
+[patchcore_r18/macaroni2] [default] image AUROC 0.7416 AP 0.7402 F1 0.3252 | pixel AUROC 0.9718 AP 0.0335 AUPRO 0.8686 F1 0.0890
+===== patchcore_r18 / macaroni2: ok in 15s
+[figure] results_final\figures\macaroni2.png
+[cache] decoding 1104 images of pcb1 to 256x256
+
+===== patchcore_r18 / pcb1 =====
+[    0.1s] [patchcore_r18/pcb1] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1109 MB after loading CUDA; system commit free 5689 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.4s] [patchcore_r18/pcb1] data: 814 fit / 90 held-out normal / 200 test (100 anomalous)
+[    2.1s] [patchcore_r18/pcb1] loaded fitted model from checkpoints\final\patchcore_r18\pcb1.pt
+[   10.6s] [patchcore_r18/pcb1] test pass: 200 images, median 27.3 ms/image; GPU peak 302 MB reserved
+[   10.7s] [patchcore_r18/pcb1] saved predictions; process peak RAM 1506 MB, peak commit 2398 MB
+[patchcore_r18/pcb1] [default] image AUROC 0.9374 AP 0.9265 F1 0.5532 | pixel AUROC 0.9965 AP 0.8543 AUPRO 0.9162 F1 0.7947
+===== patchcore_r18 / pcb1: ok in 17s
+[figure] results_final\figures\pcb1.png
+[cache] decoding 1101 images of pcb2 to 256x256
+
+===== patchcore_r18 / pcb2 =====
+[    0.1s] [patchcore_r18/pcb2] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1108 MB after loading CUDA; system commit free 5811 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/pcb2] data: 811 fit / 90 held-out normal / 200 test (100 anomalous)
+[    1.6s] [patchcore_r18/pcb2] loaded fitted model from checkpoints\final\patchcore_r18\pcb2.pt
+[    9.8s] [patchcore_r18/pcb2] test pass: 200 images, median 26.8 ms/image; GPU peak 300 MB reserved
+[    9.8s] [patchcore_r18/pcb2] saved predictions; process peak RAM 1507 MB, peak commit 2416 MB
+[patchcore_r18/pcb2] [default] image AUROC 0.9264 AP 0.9180 F1 0.7857 | pixel AUROC 0.9856 AP 0.1056 AUPRO 0.8857 F1 0.1699
+===== patchcore_r18 / pcb2: ok in 15s
+[figure] results_final\figures\pcb2.png
+[cache] decoding 1106 images of pcb3 to 256x256
+
+===== patchcore_r18 / pcb3 =====
+[    0.1s] [patchcore_r18/pcb3] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1108 MB after loading CUDA; system commit free 5829 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.3s] [patchcore_r18/pcb3] data: 815 fit / 90 held-out normal / 201 test (100 anomalous)
+[    1.6s] [patchcore_r18/pcb3] loaded fitted model from checkpoints\final\patchcore_r18\pcb3.pt
+[    9.9s] [patchcore_r18/pcb3] test pass: 201 images, median 26.8 ms/image; GPU peak 302 MB reserved
+[    9.9s] [patchcore_r18/pcb3] saved predictions; process peak RAM 1507 MB, peak commit 2399 MB
+[patchcore_r18/pcb3] [default] image AUROC 0.9406 AP 0.9420 F1 0.7882 | pixel AUROC 0.9882 AP 0.1906 AUPRO 0.8662 F1 0.1985
+===== patchcore_r18 / pcb3: ok in 15s
+[figure] results_final\figures\pcb3.png
+[cache] decoding 1105 images of pcb4 to 256x256
+
+===== patchcore_r18 / pcb4 =====
+[    0.1s] [patchcore_r18/pcb4] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1108 MB after loading CUDA; system commit free 5853 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.3s] [patchcore_r18/pcb4] data: 814 fit / 90 held-out normal / 201 test (100 anomalous)
+[    1.6s] [patchcore_r18/pcb4] loaded fitted model from checkpoints\final\patchcore_r18\pcb4.pt
+[    9.9s] [patchcore_r18/pcb4] test pass: 201 images, median 26.9 ms/image; GPU peak 302 MB reserved
+[    9.9s] [patchcore_r18/pcb4] saved predictions; process peak RAM 1508 MB, peak commit 2400 MB
+[patchcore_r18/pcb4] [default] image AUROC 0.9900 AP 0.9896 F1 0.9436 | pixel AUROC 0.9850 AP 0.4147 AUPRO 0.8820 F1 0.4304
+===== patchcore_r18 / pcb4: ok in 15s
+[figure] results_final\figures\pcb4.png
+[cache] decoding 600 images of pipe_fryum to 256x256
+
+===== patchcore_r18 / pipe_fryum =====
+[    0.1s] [patchcore_r18/pipe_fryum] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1109 MB after loading CUDA; system commit free 5841 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/pipe_fryum] data: 405 fit / 45 held-out normal / 150 test (100 anomalous)
+[    1.5s] [patchcore_r18/pipe_fryum] loaded fitted model from checkpoints\final\patchcore_r18\pipe_fryum.pt
+[    4.4s] [patchcore_r18/pipe_fryum] test pass: 150 images, median 12.8 ms/image; GPU peak 240 MB reserved
+[    4.5s] [patchcore_r18/pipe_fryum] saved predictions; process peak RAM 1391 MB, peak commit 2295 MB
+[patchcore_r18/pipe_fryum] [default] image AUROC 0.9946 AP 0.9975 F1 0.9798 | pixel AUROC 0.9918 AP 0.5858 AUPRO 0.9421 F1 0.5232
+===== patchcore_r18 / pipe_fryum: ok in 9s
+[figure] results_final\figures\pipe_fryum.png
+
+all done in 230s; summary: results_final\summary.md
+run.py exit code: 0

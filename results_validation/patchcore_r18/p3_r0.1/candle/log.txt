@@ -1,0 +1,17 @@
+
+===== 2026-12-20 12:35:41 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --job patchcore_r18 p3_r0.1 candle
+[    0.4s] [patchcore_r18/p3_r0.1/candle] fit 810 training normals; proxy 270 images (180 synthetic defects); settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    3.6s] [patchcore_r18/p3_r0.1/candle] pass 1: 829440 patches from 810 images in 1.8s; projected features 202 MB; selecting 82944
+[   38.4s] [patchcore_r18/p3_r0.1/candle] coreset 20000/82944 (35s)
+[   73.1s] [patchcore_r18/p3_r0.1/candle] coreset 40000/82944 (69s)
+[  107.8s] [patchcore_r18/p3_r0.1/candle] coreset 60000/82944 (104s)
+[  142.7s] [patchcore_r18/p3_r0.1/candle] coreset 80000/82944 (139s)
+[  147.9s] [patchcore_r18/p3_r0.1/candle] coreset selected in 144.4s
+[  149.1s] [patchcore_r18/p3_r0.1/candle] memory bank 82944 x 384 = 121.5 MB (pass 2 1.2s)
+[  149.4s] [patchcore_r18/p3_r0.1/candle] fit done in 147.3s; GPU peak 380 MB reserved; lowest free system commit 3431 MB
+D:\Industrial-Anomaly-Detection\src\validation.py:188: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  method.predict_batch(torch.from_numpy(images[i:i + 1]).to(device))
+[  157.3s] [patchcore_r18/p3_r0.1/candle] proxy scored: median 27.5 ms/image; process peak commit 2773 MB
+
+===== 2026-12-20 12:38:22 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --evaluate patchcore_r18 p3_r0.1 candle
+[patchcore_r18/p3_r0.1/candle] [default] proxy image AUROC 0.9999 AUPRO 0.9878 S 0.9939

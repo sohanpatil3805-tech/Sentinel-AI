@@ -1,0 +1,132 @@
+{
+  "stage": 3,
+  "family": "patchcore_r18",
+  "job": "p3_r0.1",
+  "category": "pcb1",
+  "config": {
+    "kind": "patchcore",
+    "backbone": "resnet18",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "coreset_ratio": 0.1,
+    "proj_dim": 128,
+    "n_start": 10,
+    "batch_size": 8,
+    "nn_chunk_mb": 64,
+    "neighbourhood": 3,
+    "image_scoring": "nn"
+  },
+  "candidates": [
+    {
+      "name": "p3_r0.1_nn",
+      "variant": "default"
+    }
+  ],
+  "variants": [
+    "default"
+  ],
+  "map_of": {
+    "default": "default"
+  },
+  "fit": {
+    "n_train": 814,
+    "patches_total": 833536,
+    "bank_patches": 83353,
+    "dim": 384,
+    "bank_mb": 122.1,
+    "grid": [
+      32,
+      32
+    ],
+    "extract_seconds": 1.42,
+    "coreset_seconds": 146.74,
+    "gather_seconds": 1.15,
+    "seconds": 149.304,
+    "ram_peak_mb": 1769.6,
+    "commit_peak_mb": 2617.9,
+    "system_ram_available_min_mb": 6587.5,
+    "system_commit_available_min_mb": 4305.0,
+    "gpu_peak_allocated_mb": 355.0,
+    "gpu_peak_reserved_mb": 376.0
+  },
+  "data": {
+    "n_fit": 814,
+    "n_proxy": 270,
+    "n_synthetic": 180,
+    "generator_version": 3
+  },
+  "proxy_sha256": "522647302d199ef52a285ccc6cae5caa1bd46b561cb860d0990777387787ffe7",
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "numpy": "2.5.5"
+  },
+  "resources": {
+    "proxy": {
+      "seconds": 7.488,
+      "ram_peak_mb": 1955.7,
+      "commit_peak_mb": 2769.9,
+      "system_ram_available_min_mb": 6728.6,
+      "system_commit_available_min_mb": 4372.5,
+      "gpu_peak_allocated_mb": 272.3,
+      "gpu_peak_reserved_mb": 304.0,
+      "latency_ms_median": 27.558399999179528
+    },
+    "model_mb": 122.1,
+    "process_peak_ram_mb": 1955.7,
+    "process_peak_commit_mb": 2769.9
+  },
+  "provenance": {
+    "code_sha256": "e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780",
+    "code_files": 23,
+    "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45"
+  },
+  "started": "2026-12-20 12:50:30",
+  "finished": "2026-12-20 12:53:09",
+  "results": {
+    "default": {
+      "point": {
+        "img_auroc": 0.8948148148148148,
+        "img_ap": 0.9486467119037545,
+        "pix_auroc": 0.9855889576862731,
+        "pix_ap": 0.42093481684823075,
+        "aupro": 0.9237103214291864
+      },
+      "binning": {
+        "max_abs_diff": 4.173071983465393e-05,
+        "diffs": {
+          "pix_auroc": 1.4690613281409526e-08,
+          "pix_ap": 4.173071983465393e-05,
+          "aupro": 1.6199415897588665e-07,
+          "pix_f1": 0.0
+        },
+        "checked_rows": 3,
+        "n_edges": 49056,
+        "ok": true,
+        "n_bins_per_class": 16384
+      },
+      "map_of": "default",
+      "S": 0.9092625681220006
+    }
+  },
+  "latency_ms_median": 27.558399999179528,
+  "metric_step": {
+    "seconds": 19.446,
+    "ram_peak_mb": 1282.6,
+    "commit_peak_mb": 1293.0,
+    "system_ram_available_min_mb": 7430.9,
+    "system_commit_available_min_mb": 5872.1
+  },
+  "provenance_at_evaluation": {
+    "code_sha256": "e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780",
+    "code_files": 23,
+    "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45"
+  },
+  "evaluated": "2026-12-20 12:53:30",
+  "label": "PROXY VALIDATION (synthetic defects on held-out normals), not test results"
+}

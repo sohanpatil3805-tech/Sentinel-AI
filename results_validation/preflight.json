@@ -1,0 +1,500 @@
+{
+  "generated": "2026-12-20 12:34:52",
+  "system": {
+    "commit_free_mb": 6392,
+    "commit_limit_mb": 17422,
+    "ram_free_mb": 6466,
+    "ram_total_mb": 16077,
+    "page_file": "initial 1024 MB, maximum 4096 MB",
+    "gpu_used_mib": 0,
+    "gpu_total_mib": 6144,
+    "gpu_util_pct": 0,
+    "gpu_compute_apps": [],
+    "other_python_processes": 0,
+    "disk_free_gb": 76.7
+  },
+  "integrity": {
+    "protocol_hash_ok": true,
+    "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45",
+    "kept_protocol_versions_unchanged": {
+      "protocol_v1_frozen_2026-12-20": true,
+      "protocol_v2_amendment1_2026-12-20": true,
+      "protocol_v3_amendment2_2026-12-20": true
+    },
+    "trial_files_checked": 46,
+    "trial_files_archived_verified": 6,
+    "trial_files_changed": [],
+    "generator_version_protocol": 3,
+    "generator_version_code": 3
+  },
+  "data": [
+    {
+      "category": "candle",
+      "n_fit": 810,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 900,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 14,
+        "median": 117.5,
+        "max": 939
+      },
+      "proxy_families": {
+        "scratch": 36,
+        "spot": 36,
+        "texture": 36,
+        "cutpaste": 36,
+        "missing": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.365
+    },
+    {
+      "category": "capsules",
+      "n_fit": 488,
+      "n_heldout": 54,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 542,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 162,
+      "proxy_synthetic": 108,
+      "proxy_area_px": {
+        "min": 13,
+        "median": 91.0,
+        "max": 833
+      },
+      "proxy_families": {
+        "spot": 22,
+        "texture": 22,
+        "cutpaste": 22,
+        "missing": 21,
+        "scratch": 21
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.226
+    },
+    {
+      "category": "cashew",
+      "n_fit": 405,
+      "n_heldout": 45,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 450,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 135,
+      "proxy_synthetic": 90,
+      "proxy_area_px": {
+        "min": 13,
+        "median": 137.0,
+        "max": 937
+      },
+      "proxy_families": {
+        "texture": 18,
+        "cutpaste": 18,
+        "missing": 18,
+        "scratch": 18,
+        "spot": 18
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.139
+    },
+    {
+      "category": "chewinggum",
+      "n_fit": 408,
+      "n_heldout": 45,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 453,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 135,
+      "proxy_synthetic": 90,
+      "proxy_area_px": {
+        "min": 21,
+        "median": 129.5,
+        "max": 838
+      },
+      "proxy_families": {
+        "cutpaste": 18,
+        "missing": 18,
+        "scratch": 18,
+        "spot": 18,
+        "texture": 18
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.212
+    },
+    {
+      "category": "fryum",
+      "n_fit": 405,
+      "n_heldout": 45,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 450,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 135,
+      "proxy_synthetic": 90,
+      "proxy_area_px": {
+        "min": 15,
+        "median": 138.0,
+        "max": 1252
+      },
+      "proxy_families": {
+        "missing": 18,
+        "scratch": 18,
+        "spot": 18,
+        "texture": 18,
+        "cutpaste": 18
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.209
+    },
+    {
+      "category": "macaroni1",
+      "n_fit": 810,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 900,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 12,
+        "median": 135.0,
+        "max": 1068
+      },
+      "proxy_families": {
+        "scratch": 36,
+        "spot": 36,
+        "texture": 36,
+        "cutpaste": 36,
+        "missing": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.155
+    },
+    {
+      "category": "macaroni2",
+      "n_fit": 810,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 900,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 14,
+        "median": 134.0,
+        "max": 1116
+      },
+      "proxy_families": {
+        "spot": 36,
+        "texture": 36,
+        "cutpaste": 36,
+        "missing": 36,
+        "scratch": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.178
+    },
+    {
+      "category": "pcb1",
+      "n_fit": 814,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 904,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 12,
+        "median": 120.0,
+        "max": 1052
+      },
+      "proxy_families": {
+        "texture": 36,
+        "cutpaste": 36,
+        "missing": 36,
+        "scratch": 36,
+        "spot": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.265
+    },
+    {
+      "category": "pcb2",
+      "n_fit": 811,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 901,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 17,
+        "median": 109.5,
+        "max": 1005
+      },
+      "proxy_families": {
+        "cutpaste": 36,
+        "missing": 36,
+        "scratch": 36,
+        "spot": 36,
+        "texture": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.258
+    },
+    {
+      "category": "pcb3",
+      "n_fit": 815,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 905,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 12,
+        "median": 124.5,
+        "max": 957
+      },
+      "proxy_families": {
+        "missing": 36,
+        "scratch": 36,
+        "spot": 36,
+        "texture": 36,
+        "cutpaste": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.262
+    },
+    {
+      "category": "pcb4",
+      "n_fit": 814,
+      "n_heldout": 90,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 904,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 270,
+      "proxy_synthetic": 180,
+      "proxy_area_px": {
+        "min": 12,
+        "median": 124.0,
+        "max": 869
+      },
+      "proxy_families": {
+        "scratch": 36,
+        "spot": 36,
+        "texture": 36,
+        "cutpaste": 36,
+        "missing": 36
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.286
+    },
+    {
+      "category": "pipe_fryum",
+      "n_fit": 405,
+      "n_heldout": 45,
+      "train_cache_present": true,
+      "proxy_present": true,
+      "train_cache_records": 450,
+      "train_cache_only_train": true,
+      "proxy_generator": 3,
+      "proxy_images": 135,
+      "proxy_synthetic": 90,
+      "proxy_area_px": {
+        "min": 12,
+        "median": 115.0,
+        "max": 928
+      },
+      "proxy_families": {
+        "spot": 18,
+        "texture": 18,
+        "cutpaste": 18,
+        "missing": 18,
+        "scratch": 18
+      },
+      "proxy_fallbacks": 0,
+      "proxy_heldout_matches_split": true,
+      "proxy_heldout_in_test": 0,
+      "foreground_fraction_mean": 0.113
+    }
+  ],
+  "jobs": [
+    {
+      "family": "patchcore_r18",
+      "job": "p3_r0.1",
+      "settings": {
+        "neighbourhood": 3,
+        "coreset_ratio": 0.1,
+        "image_scoring": "nn"
+      },
+      "candidates": [
+        "p3_r0.1_nn"
+      ]
+    }
+  ],
+  "baselines": {
+    "patchcore_r18": "p3_r0.1_nn"
+  },
+  "estimates": {
+    "rows": [
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "candle",
+        "seconds": 230,
+        "checkpoint_mb": 121.5,
+        "peak_commit_mb": 3002
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "capsules",
+        "seconds": 121,
+        "checkpoint_mb": 73.2,
+        "peak_commit_mb": 2790
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "cashew",
+        "seconds": 101,
+        "checkpoint_mb": 60.8,
+        "peak_commit_mb": 2735
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "chewinggum",
+        "seconds": 101,
+        "checkpoint_mb": 61.2,
+        "peak_commit_mb": 2737
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "fryum",
+        "seconds": 101,
+        "checkpoint_mb": 60.8,
+        "peak_commit_mb": 2735
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "macaroni1",
+        "seconds": 230,
+        "checkpoint_mb": 121.5,
+        "peak_commit_mb": 3002
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "macaroni2",
+        "seconds": 230,
+        "checkpoint_mb": 121.5,
+        "peak_commit_mb": 3002
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "pcb1",
+        "seconds": 231,
+        "checkpoint_mb": 122.1,
+        "peak_commit_mb": 3004
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "pcb2",
+        "seconds": 230,
+        "checkpoint_mb": 121.6,
+        "peak_commit_mb": 3002
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "pcb3",
+        "seconds": 232,
+        "checkpoint_mb": 122.2,
+        "peak_commit_mb": 3005
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "pcb4",
+        "seconds": 231,
+        "checkpoint_mb": 122.1,
+        "peak_commit_mb": 3004
+      },
+      {
+        "family": "patchcore_r18",
+        "job": "p3_r0.1",
+        "category": "pipe_fryum",
+        "seconds": 101,
+        "checkpoint_mb": 60.8,
+        "peak_commit_mb": 2735
+      }
+    ],
+    "total_hours": 0.59,
+    "checkpoint_disk_gb": 1.2
+  },
+  "isolation_audit": [
+    "src/validation.py:149: test_paths = {r.image for r in records if r.split == \"test\"}",
+    "src/validation.py:155: if fp[\"heldout_paths\"] != data[\"heldout_paths\"] or set(fp[\"heldout_paths\"]) & test_paths \\",
+    "src/validation.py:156: or set(data[\"fit_paths\"]) & test_paths or set(data[\"fit_paths\"]) & set(fp[\"heldout_paths\"]):",
+    "src/synthetic.py:293: images are not even decoded there): the same selection as data.load_category's `val`.\"\"\"",
+    "run_validation.py:13: stage-3 checkpoints to checkpoints/validation/; trial results in results/ are not"
+  ],
+  "dry_construct": {
+    "exit_code": 0,
+    "output": "OK patchcore_r18    p3_r0.1        variants ['default'] shapes {'default': ((2,), (2, 256, 256))} (feature dims 384)\n"
+  },
+  "failures": [],
+  "verdict": "pass"
+}

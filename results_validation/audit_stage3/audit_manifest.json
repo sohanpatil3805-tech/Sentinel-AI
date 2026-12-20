@@ -1,0 +1,347 @@
+{
+ "audit": "Stage-3 image-level error-analysis audit (PROXY VALIDATION only, not test results)",
+ "generated": "2026-12-20 13:37:12",
+ "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45",
+ "code_sha256": "e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780",
+ "inputs_read_only": [
+  "results_validation/patchcore_r18/p3_r0.1/*/",
+  "results_validation/selection.json",
+  "results_validation/system_trace.csv",
+  "cache/proxy_256/*/",
+  "protocol/*.json and *.sha256",
+  "checkpoints/validation/patchcore_r18/p3_r0.1/*.pt (SHA-256 only, never loaded)"
+ ],
+ "not_done": [
+  "no training, fitting, checkpoint loading or model inference",
+  "no anomaly maps recreated",
+  "no code, protocol or original artifact modified",
+  "no official VisA test data accessed"
+ ],
+ "reproduce": "set OPENBLAS_NUM_THREADS=1; D:\\venvs\\visa-patchcore\\Scripts\\python.exe -I -B results_validation\\audit_stage3\\scripts\\audit_stage3.py; then scripts\\write_reports.py",
+ "files": [
+  {
+   "path": "category_comparison.csv",
+   "bytes": 8801,
+   "sha256": "3c6651bed3761579ac4315f00c8d6f6796a47f591aa0fe9fb955de5319a5f4bd",
+   "purpose": "one row per category: proxy metrics, bootstrap CIs, resources, error-analysis statistics (deliverable B)"
+  },
+  {
+   "path": "category_visualizations/all_categories_score_overview.png",
+   "bytes": 29963,
+   "sha256": "0959b0646af23eb0faf6abe6624d4975c4d0d643e903fc0b4b0142057c5577ec",
+   "purpose": "normal vs synthetic image-score distributions of all 12 categories, normalised per category"
+  },
+  {
+   "path": "category_visualizations/candle/clearly_detected_synthetic.png",
+   "bytes": 897313,
+   "sha256": "b402b021bf4e0c74c2f44932d76482d262f420df28d5ff612600926e4fd59e10",
+   "purpose": "candle: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/candle/confident_false_alarms.png",
+   "bytes": 252439,
+   "sha256": "c4607b58c8e805eb6529d8bdfb1dcb247de64cdeb4e1bf96753b1c58fafc3040",
+   "purpose": "candle: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/candle/confident_misses.png",
+   "bytes": 886897,
+   "sha256": "2528f3615f25538b94b59af890f426bfbae52c306ae35bded36787007b181b10",
+   "purpose": "candle: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/candle/representative_normals.png",
+   "bytes": 249982,
+   "sha256": "50797d0b9926ca73c14451d1171d12ffe4f35176bd71007340d6032e22dd26b9",
+   "purpose": "candle: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/candle/score_distribution.png",
+   "bytes": 30808,
+   "sha256": "29719d3fe2093f959f6d5679eadf7ed49b09e9f46bc4a2733c0e0c1e1e75673c",
+   "purpose": "candle: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/capsules/clearly_detected_synthetic.png",
+   "bytes": 1351934,
+   "sha256": "3558d28919ea292dbaa3df08750b408f81d1c87a49b17c33c79bd0dbc4c1a84a",
+   "purpose": "capsules: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/capsules/confident_false_alarms.png",
+   "bytes": 402445,
+   "sha256": "fdd4a86172428908b83da5eb7d44d339c29866d766c45f698bc881f9cbbcf398",
+   "purpose": "capsules: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/capsules/confident_misses.png",
+   "bytes": 1405371,
+   "sha256": "bee213aca6866df7455ac6fd123d9b83bc1eac26b99ab77d034eed18afabb639",
+   "purpose": "capsules: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/capsules/representative_normals.png",
+   "bytes": 409679,
+   "sha256": "6d67d307f49124fda1cd9d39ce454b6428e11ddfefb86ca705c551515eeef619",
+   "purpose": "capsules: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/capsules/score_distribution.png",
+   "bytes": 29972,
+   "sha256": "b8c10ca36a009de3dabaedee20d2c12f29786f759ced13e6294574345246e6ad",
+   "purpose": "capsules: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/cashew/clearly_detected_synthetic.png",
+   "bytes": 1552914,
+   "sha256": "ce55204cc4a24f9d87d92cc5fffc3ee565f3cbbcba8b345450ee4e060afdcdab",
+   "purpose": "cashew: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/cashew/confident_false_alarms.png",
+   "bytes": 412705,
+   "sha256": "de2841f8fc481aa371bf7e0ac326616d5d54167a015899be0329b2889e31f4ae",
+   "purpose": "cashew: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/cashew/confident_misses.png",
+   "bytes": 1552096,
+   "sha256": "ed12d7bff9d752e178e05831c6ec5592367956d5cdabb9385fed4aa8a5868eb5",
+   "purpose": "cashew: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/cashew/representative_normals.png",
+   "bytes": 414654,
+   "sha256": "d85e65e74b6561a1856d572108897e566b6198134b10777fe78cc4d0b9c56062",
+   "purpose": "cashew: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/cashew/score_distribution.png",
+   "bytes": 29511,
+   "sha256": "d1a1da30c366119f26b30b52aa372483bc654896028de72856e469d8cee3c332",
+   "purpose": "cashew: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/chewinggum/clearly_detected_synthetic.png",
+   "bytes": 1190029,
+   "sha256": "a4fb27fc550e97347759eb59f9fa3005f1f8b93286117cb2caac3c7e19cf954e",
+   "purpose": "chewinggum: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/chewinggum/confident_false_alarms.png",
+   "bytes": 339157,
+   "sha256": "aaab4c1fea70a60067d4e6e17768282af751e9336fcdbb79a6125b295bfc21e3",
+   "purpose": "chewinggum: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/chewinggum/confident_misses.png",
+   "bytes": 1174873,
+   "sha256": "37107ccf04bc54bdf3fa39c6208a07cf2db7a1ca994f0482844a434463f1a1db",
+   "purpose": "chewinggum: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/chewinggum/representative_normals.png",
+   "bytes": 330993,
+   "sha256": "ace99cfed159d68ec88dee0b0959175f6cdcb769737407eaa7c14e70411ade14",
+   "purpose": "chewinggum: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/chewinggum/score_distribution.png",
+   "bytes": 28518,
+   "sha256": "8c461ac94e9024ae6bc2d4bca35c14a124aa7c1ff1953fff7092c8591cbaa4c0",
+   "purpose": "chewinggum: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/pcb1/clearly_detected_synthetic.png",
+   "bytes": 1333544,
+   "sha256": "1c4b855be36d75a90fa62aeac496956a5c19082e76a558c0419f0789911afc65",
+   "purpose": "pcb1: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb1/confident_false_alarms.png",
+   "bytes": 358203,
+   "sha256": "c40dc6a7cf1d776e71acb8306bd1168508ab487add45c41b1d236a97361a2f87",
+   "purpose": "pcb1: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb1/confident_misses.png",
+   "bytes": 1321878,
+   "sha256": "5028d1341c1ef27e587a9cb8e1ce15fc603ba8ffddf15c3fc5133266bd2d0aef",
+   "purpose": "pcb1: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb1/representative_normals.png",
+   "bytes": 367678,
+   "sha256": "f4ec6acb7ec8126b8d488790e4c51814131d30d7dbaad47b2ddad269667a37e4",
+   "purpose": "pcb1: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb1/score_distribution.png",
+   "bytes": 28084,
+   "sha256": "12a47c55de1bc1216f414bdbb0dae1039f425f93b2ec377dd26eee0112224db2",
+   "purpose": "pcb1: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/pcb2/clearly_detected_synthetic.png",
+   "bytes": 1350581,
+   "sha256": "414793faf9e4e3979bf6019741536ee4aa51a99c216243eb260323ea6e2d81f0",
+   "purpose": "pcb2: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb2/confident_false_alarms.png",
+   "bytes": 378003,
+   "sha256": "077d0e66ae622c7f02e32c4f1e01cb783b34e0714548f90742d263d2cd5e6588",
+   "purpose": "pcb2: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb2/confident_misses.png",
+   "bytes": 1330872,
+   "sha256": "b0acf992000bb3353933a88a2572a1af9828e77e22f3c5232e8fa474b3a33cda",
+   "purpose": "pcb2: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb2/representative_normals.png",
+   "bytes": 376756,
+   "sha256": "e0143e04b993b7eae9d99654a48ae84075fdaaf12e29abc1dafd2ede7d81019e",
+   "purpose": "pcb2: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb2/score_distribution.png",
+   "bytes": 32500,
+   "sha256": "56192812fe6d8f282440b8f1d8bb826daf0bf473f60444525babfc5385c70d94",
+   "purpose": "pcb2: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/pcb3/clearly_detected_synthetic.png",
+   "bytes": 1219218,
+   "sha256": "02b3379f93d3d4bb4b8738f6796eaace14a52502601eb54756a20eb12d0011a6",
+   "purpose": "pcb3: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb3/confident_false_alarms.png",
+   "bytes": 328945,
+   "sha256": "074f6c3a6ee9f95b70c4509e1b7b1861278b2c7c292c8fff35dece3b7cf258ca",
+   "purpose": "pcb3: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb3/confident_misses.png",
+   "bytes": 1188135,
+   "sha256": "f2d979836bcc5939e9270e3170a09753562f7245e6cc008d8ccac378a175d918",
+   "purpose": "pcb3: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb3/representative_normals.png",
+   "bytes": 328133,
+   "sha256": "8a9394dc6b6f41fe87b98b3ad4ec40aff65a816dd8fa965fa2d4300f9b1bd2bb",
+   "purpose": "pcb3: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb3/score_distribution.png",
+   "bytes": 29756,
+   "sha256": "8e0cb672f4888f77c85c85c32f85975e40a5287f1328511042fa0335a1b06156",
+   "purpose": "pcb3: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/pcb4/clearly_detected_synthetic.png",
+   "bytes": 1139542,
+   "sha256": "1c7cd70815b60fc1214035e9f654a643613ae651278b72716c50e98d81aafc78",
+   "purpose": "pcb4: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb4/confident_false_alarms.png",
+   "bytes": 311735,
+   "sha256": "5448c9372dc6a2844fc6dbad889414ab2b60078fd11b7a434d0e3b9564273760",
+   "purpose": "pcb4: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb4/confident_misses.png",
+   "bytes": 1137555,
+   "sha256": "414cf37ea84477eaabe709369ab63d36288df26a4e391dd931dac44de3c92179",
+   "purpose": "pcb4: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb4/representative_normals.png",
+   "bytes": 322962,
+   "sha256": "c9aeb8bf0459db2ec88716d2e03a357fa84c885e90faaf356548570ac4236149",
+   "purpose": "pcb4: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pcb4/score_distribution.png",
+   "bytes": 31446,
+   "sha256": "7598a2a4905962dccb31343375dcf7710b6f60c0462556c655bf8262ef51f468",
+   "purpose": "pcb4: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "category_visualizations/pipe_fryum/clearly_detected_synthetic.png",
+   "bytes": 706362,
+   "sha256": "0a9bdb8154788f677bdf05d7ae33d929cbda079a18280608f6a43a6961074534",
+   "purpose": "pipe_fryum: synthetic defects scoring above every normal: input, synthetic GT mask, outline (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pipe_fryum/confident_false_alarms.png",
+   "bytes": 190106,
+   "sha256": "81194502c1cc9c851d89bd692c2ffd3c0dc1beee0965240617b44a9d10f2a4a2",
+   "purpose": "pipe_fryum: highest-scoring held-out normals (no mask; not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pipe_fryum/confident_misses.png",
+   "bytes": 704110,
+   "sha256": "997017f174d53010a9f36ad6db0f1a42f917e824208288fd4323b802324457d6",
+   "purpose": "pipe_fryum: lowest-scoring synthetic defects: source normal, synthetic image, synthetic GT mask, outline, zoom (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pipe_fryum/representative_normals.png",
+   "bytes": 185658,
+   "sha256": "1a624b265a1235d0a3fd8298bf8769f846bf20343fea14d62853caec1c838821",
+   "purpose": "pipe_fryum: representative held-out normals spread over the low score range (not a prediction heatmap)"
+  },
+  {
+   "path": "category_visualizations/pipe_fryum/score_distribution.png",
+   "bytes": 30434,
+   "sha256": "c62ae626d53ac5a959eacd0d12e8d474135ecedcc550e8a794cfa46f042c8658",
+   "purpose": "pipe_fryum: saved image-score histograms (normal vs synthetic) and box plots by synthetic defect type"
+  },
+  {
+   "path": "error_analysis.md",
+   "bytes": 38201,
+   "sha256": "c15ddaa75d0538fc96d6abe2e3f7e7d79fcf5603f91b9b673712011f7a340620",
+   "purpose": "category-by-category rank-based error analysis (deliverable D)"
+  },
+  {
+   "path": "provenance_audit.md",
+   "bytes": 16993,
+   "sha256": "d0d4401e066e5d241b39d8872bc910250c4763666c6f94974520860aff17da14",
+   "purpose": "protocol/code hashes, configuration, file verification, consistency checks (deliverable E)"
+  },
+  {
+   "path": "scripts/audit_results.json",
+   "bytes": 243369,
+   "sha256": "2967887d9ba433cbc10c9f685bd673b47f3c8c8208fed17136267b22ce52dc96",
+   "purpose": "all computed audit numbers (provenance, consolidated metrics, checks, error analysis, trace summary)"
+  },
+  {
+   "path": "scripts/audit_stage3.py",
+   "bytes": 31275,
+   "sha256": "a7690c67871c4e851fe22fefce4283f4c1f1e0cf4385d28fa56ba2c08c9dddc2",
+   "purpose": "read-only analysis script (no torch, no model, no test data) that produced the CSV, figures and audit_results.json"
+  },
+  {
+   "path": "scripts/write_reports.py",
+   "bytes": 12964,
+   "sha256": "8edb5da4d601f6e8a1c8c300d3ec13747db893e35a681c0bb9be7ce3362eb19e",
+   "purpose": "generates error_analysis.md and provenance_audit.md from audit_results.json"
+  },
+  {
+   "path": "STAGE3_AUDIT_REPORT.md",
+   "bytes": 23298,
+   "sha256": "12e81aa9285be0c102dcd72f12a906ef620608004cc38bbff1d79e0df2c5a48e",
+   "purpose": "comprehensive technical audit report (deliverable A)"
+  },
+  {
+   "path": "warning_investigation.md",
+   "bytes": 5173,
+   "sha256": "2a7c17cd964306352a277a6925051b869b62dd2a521d2c87483ae8164368fccb",
+   "purpose": "static investigation of the NumPy non-writable warning and proposed future fix (deliverable F)"
+  }
+ ]
+}

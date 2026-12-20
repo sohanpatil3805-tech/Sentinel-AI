@@ -1,0 +1,3 @@
+
+===== 2026-12-20 13:05:00 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --select
+patchcore_r18: selected p3_r0.1_nn (baseline p3_r0.1_nn): the only candidate of this family (the protocol lists no alternative)

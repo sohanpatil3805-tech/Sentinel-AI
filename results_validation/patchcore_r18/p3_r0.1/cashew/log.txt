@@ -1,0 +1,15 @@
+
+===== 2026-12-20 12:40:26 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --job patchcore_r18 p3_r0.1 cashew
+[    0.5s] [patchcore_r18/p3_r0.1/cashew] fit 405 training normals; proxy 135 images (90 synthetic defects); settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    4.4s] [patchcore_r18/p3_r0.1/cashew] pass 1: 414720 patches from 405 images in 1.0s; projected features 101 MB; selecting 41472
+[   22.2s] [patchcore_r18/p3_r0.1/cashew] coreset 20000/41472 (18s)
+[   39.9s] [patchcore_r18/p3_r0.1/cashew] coreset 40000/41472 (35s)
+[   41.2s] [patchcore_r18/p3_r0.1/cashew] coreset selected in 36.8s
+[   41.8s] [patchcore_r18/p3_r0.1/cashew] memory bank 41472 x 384 = 60.8 MB (pass 2 0.6s)
+[   41.9s] [patchcore_r18/p3_r0.1/cashew] fit done in 38.4s; GPU peak 244 MB reserved; lowest free system commit 3563 MB
+D:\Industrial-Anomaly-Detection\src\validation.py:188: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  method.predict_batch(torch.from_numpy(images[i:i + 1]).to(device))
+[   44.0s] [patchcore_r18/p3_r0.1/cashew] proxy scored: median 14.4 ms/image; process peak commit 2655 MB
+
+===== 2026-12-20 12:41:25 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --evaluate patchcore_r18 p3_r0.1 cashew
+[patchcore_r18/p3_r0.1/cashew] [default] proxy image AUROC 0.9884 AUPRO 0.9791 S 0.9837

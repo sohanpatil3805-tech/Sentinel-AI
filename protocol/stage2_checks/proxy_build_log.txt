@@ -1,0 +1,6 @@
+[proxy] building pipe_fryum: 45 held-out normals x 2 synthetic defects
+pipe_fryum: 90 synthetic anomalies, 45 normals, areas {'min': 12, 'median': 115.0, 'max': 928}, family fallbacks 0
+preview: protocol\stage2_checks\proxy_preview_pipe_fryum.png
+[proxy] building pcb3: 90 held-out normals x 2 synthetic defects
+pcb3: 180 synthetic anomalies, 90 normals, areas {'min': 12, 'median': 124.5, 'max': 957}, family fallbacks 0
+preview: protocol\stage2_checks\proxy_preview_pcb3.png

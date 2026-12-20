@@ -1,16 +1,27 @@
-# Model checkpoints are shared separately (see CHECKPOINTS_MANIFEST.md); 7 exceed GitHub's 100 MiB limit.
-checkpoints/*
-!checkpoints/README.md
-*.pt
-*.pth
-*.ckpt
+# ---- Kept on the research computer, not shared through GitHub ----
+# VisA dataset (1.8 GB): download it from the official source if you want to rerun the research.
+VisA/
+# Historical experiments (trial runs, other methods)
+results/
+# Stage-4 anomaly maps (12 x 50 MB); only needed to recompute pixel metrics
+results_final/**/maps_default.npy
+# checkpoints/final/ holds hard links to the same files as checkpoints/validation/; trial checkpoints
+checkpoints/final/
+checkpoints/patchcore_r18/
+# Session scratch work, code archives, caches and packaged copies
+session_2026-12-20/
+code_snapshots/
+cache/
+portable_patchcore_pkg/
+portable_patchcore_pkg.zip
+spot-diff/
 
-# Local settings (may contain machine-specific paths)
+# ---- Local settings (machine-specific paths; never commit) ----
 .env
 .env.*
 !.env.example
 
-# Python
+# ---- Python ----
 __pycache__/
 *.py[cod]
 .venv/
@@ -18,15 +29,7 @@ venv/
 env/
 .pytest_cache/
 
-# Datasets and outputs that do not belong here
-VisA/
-*.npy
-*.npz
-*.zip
-*.tar
-*.log
-
-# Editors and operating systems
+# ---- Editors and operating systems ----
 .vscode/
 .idea/
 *.swp

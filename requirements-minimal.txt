@@ -1,0 +1,25 @@
+# Minimal reproducible dependencies for PatchCore ResNet18 p3_r0.1 (Amendment 3)
+# Target: Python 3.13.5, Windows (or Linux with matching PyTorch CUDA wheel index)
+#
+# Install PyTorch + torchvision from the CUDA wheel index matching your GPU driver.
+# Verified configuration on Laptop 1 (RTX 3050 6 GB, CUDA 12.8):
+#   pip install -r requirements-minimal.txt --extra-index-url https://download.pytorch.org/whl/cu128
+#
+# Excluded from Laptop 1's .venv (not needed for PatchCore training/evaluation):
+#   - torchaudio (9.9 MB) - audio library, unused
+#   - matplotlib (optional, ~55 MB with fontTools/deps) - only needed for plotting report figures;
+#     install separately if generating heatmaps/charts: pip install matplotlib==3.11.2
+# Note: narwhals (4.6 MB) IS required as a transitive dependency of scikit-learn==1.10.0.
+
+# Core deep learning & CUDA runtime (pinned to verified versions)
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+
+# Numerics, evaluation & image processing
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pillow==13.0.0
+
+# Automated verification suite
+pytest==9.2.0

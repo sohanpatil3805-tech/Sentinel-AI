@@ -1,0 +1,15 @@
+
+===== 2026-12-20 13:03:56 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --job patchcore_r18 p3_r0.1 pipe_fryum
+[    0.5s] [patchcore_r18/p3_r0.1/pipe_fryum] fit 405 training normals; proxy 135 images (90 synthetic defects); settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    2.9s] [patchcore_r18/p3_r0.1/pipe_fryum] pass 1: 414720 patches from 405 images in 0.9s; projected features 101 MB; selecting 41472
+[   21.9s] [patchcore_r18/p3_r0.1/pipe_fryum] coreset 20000/41472 (19s)
+[   40.5s] [patchcore_r18/p3_r0.1/pipe_fryum] coreset 40000/41472 (37s)
+[   41.8s] [patchcore_r18/p3_r0.1/pipe_fryum] coreset selected in 39.0s
+[   42.4s] [patchcore_r18/p3_r0.1/pipe_fryum] memory bank 41472 x 384 = 60.8 MB (pass 2 0.6s)
+[   42.5s] [patchcore_r18/p3_r0.1/pipe_fryum] fit done in 40.4s; GPU peak 244 MB reserved; lowest free system commit 4334 MB
+D:\Industrial-Anomaly-Detection\src\validation.py:188: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  method.predict_batch(torch.from_numpy(images[i:i + 1]).to(device))
+[   44.6s] [patchcore_r18/p3_r0.1/pipe_fryum] proxy scored: median 13.3 ms/image; process peak commit 2653 MB
+
+===== 2026-12-20 13:04:43 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --evaluate patchcore_r18 p3_r0.1 pipe_fryum
+[patchcore_r18/p3_r0.1/pipe_fryum] [default] proxy image AUROC 0.9988 AUPRO 0.9844 S 0.9916

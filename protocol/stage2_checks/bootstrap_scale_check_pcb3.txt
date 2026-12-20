@@ -1,0 +1,34 @@
+pcb3 proxy: 270 images (180 synthetic anomalies), 17.7 M pixels; free commit 2902 MB
+
+[sharp] bootstrap B=2000 in 27.8s; binning check over 3 rows (49148 edges, 16384 bins/class): max |diff| 1.9e-05 {'pix_auroc': '1.1e-08', 'pix_ap': '1.9e-05', 'aupro': '2.3e-07', 'pix_f1': '0.0e+00'} ok=True
+  img_auroc      0.9733  95% CI [0.9541, 0.9891]  boot sd 0.0089
+  img_ap         0.9887  95% CI [0.9811, 0.9951]  boot sd 0.0035
+  img_f1         0.9384  95% CI [0.9096, 0.9630]  boot sd 0.0136
+  img_precision  0.9938  95% CI [0.9810, 1.0000]  boot sd 0.0059
+  img_recall     0.8889  95% CI [0.8389, 0.9333]  boot sd 0.0238
+  pix_auroc      0.9984  95% CI [0.9976, 0.9990]  boot sd 0.0004
+  pix_ap         0.9629  95% CI [0.9496, 0.9734]  boot sd 0.0062
+  aupro          0.9773  95% CI [0.9687, 0.9853]  boot sd 0.0043
+  pix_f1         0.9191  95% CI [0.9055, 0.9296]  boot sd 0.0061
+  pix_precision  0.9142  95% CI [0.9082, 0.9201]  boot sd 0.0030
+  pix_recall     0.9240  95% CI [0.9006, 0.9423]  boot sd 0.0106
+
+[weak] bootstrap B=2000 in 31.2s; binning check over 3 rows (49148 edges, 16384 bins/class): max |diff| 2.9e-05 {'pix_auroc': '4.1e-08', 'pix_ap': '2.9e-05', 'aupro': '3.2e-07', 'pix_f1': '0.0e+00'} ok=True
+  img_auroc      0.8639  95% CI [0.8213, 0.9041]  boot sd 0.0214
+  img_ap         0.9413  95% CI [0.9219, 0.9593]  boot sd 0.0093
+  img_f1         0.7729  95% CI [0.7183, 0.8220]  boot sd 0.0270
+  img_precision  0.9913  95% CI [0.9722, 1.0000]  boot sd 0.0086
+  img_recall     0.6333  95% CI [0.5611, 0.7000]  boot sd 0.0358
+  pix_auroc      0.9698  95% CI [0.9616, 0.9762]  boot sd 0.0037
+  pix_ap         0.6678  95% CI [0.6146, 0.7132]  boot sd 0.0247
+  aupro          0.7811  95% CI [0.7457, 0.8177]  boot sd 0.0188
+  pix_f1         0.3987  95% CI [0.3470, 0.4442]  boot sd 0.0248
+  pix_precision  0.9906  95% CI [0.9868, 0.9937]  boot sd 0.0018
+  pix_recall     0.2496  95% CI [0.2104, 0.2862]  boot sd 0.0193
+
+Paired differences on the same resamples:
+  img_auroc  sharp - weak: +0.1097 CI [+0.0719, +0.1515] excludes 0: True | sharp - sharp: +0.0e+00 CI [+0.0e+00, +0.0e+00]
+  pix_ap     sharp - weak: +0.2964 CI [+0.2573, +0.3383] excludes 0: True | sharp - sharp: +0.0e+00 CI [+0.0e+00, +0.0e+00]
+  aupro      sharp - weak: +0.1962 CI [+0.1656, +0.2269] excludes 0: True | sharp - sharp: +0.0e+00 CI [+0.0e+00, +0.0e+00]
+
+process peak RAM 1885 MB, peak commit 1896 MB

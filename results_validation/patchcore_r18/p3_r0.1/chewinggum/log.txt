@@ -1,0 +1,15 @@
+
+===== 2026-12-20 12:41:42 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --job patchcore_r18 p3_r0.1 chewinggum
+[    0.5s] [patchcore_r18/p3_r0.1/chewinggum] fit 408 training normals; proxy 135 images (90 synthetic defects); settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    2.8s] [patchcore_r18/p3_r0.1/chewinggum] pass 1: 417792 patches from 408 images in 1.0s; projected features 102 MB; selecting 41779
+[   20.9s] [patchcore_r18/p3_r0.1/chewinggum] coreset 20000/41779 (18s)
+[   38.6s] [patchcore_r18/p3_r0.1/chewinggum] coreset 40000/41779 (36s)
+[   40.3s] [patchcore_r18/p3_r0.1/chewinggum] coreset selected in 37.5s
+[   40.8s] [patchcore_r18/p3_r0.1/chewinggum] memory bank 41779 x 384 = 61.2 MB (pass 2 0.6s)
+[   40.9s] [patchcore_r18/p3_r0.1/chewinggum] fit done in 39.0s; GPU peak 244 MB reserved; lowest free system commit 3407 MB
+D:\Industrial-Anomaly-Detection\src\validation.py:188: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  method.predict_batch(torch.from_numpy(images[i:i + 1]).to(device))
+[   43.1s] [patchcore_r18/p3_r0.1/chewinggum] proxy scored: median 14.1 ms/image; process peak commit 2652 MB
+
+===== 2026-12-20 12:42:28 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --evaluate patchcore_r18 p3_r0.1 chewinggum
+[patchcore_r18/p3_r0.1/chewinggum] [default] proxy image AUROC 0.9998 AUPRO 0.9865 S 0.9931

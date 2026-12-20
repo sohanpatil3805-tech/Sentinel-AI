@@ -1,0 +1,17 @@
+
+===== 2026-12-20 13:00:46 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --job patchcore_r18 p3_r0.1 pcb4
+[    0.6s] [patchcore_r18/p3_r0.1/pcb4] fit 814 training normals; proxy 270 images (180 synthetic defects); settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    3.6s] [patchcore_r18/p3_r0.1/pcb4] pass 1: 833536 patches from 814 images in 1.5s; projected features 204 MB; selecting 83353
+[   38.9s] [patchcore_r18/p3_r0.1/pcb4] coreset 20000/83353 (35s)
+[   74.4s] [patchcore_r18/p3_r0.1/pcb4] coreset 40000/83353 (70s)
+[  109.8s] [patchcore_r18/p3_r0.1/pcb4] coreset 60000/83353 (106s)
+[  145.1s] [patchcore_r18/p3_r0.1/pcb4] coreset 80000/83353 (141s)
+[  151.2s] [patchcore_r18/p3_r0.1/pcb4] coreset selected in 147.6s
+[  152.3s] [patchcore_r18/p3_r0.1/pcb4] memory bank 83353 x 384 = 122.1 MB (pass 2 1.2s)
+[  152.5s] [patchcore_r18/p3_r0.1/pcb4] fit done in 150.3s; GPU peak 376 MB reserved; lowest free system commit 1455 MB
+D:\Industrial-Anomaly-Detection\src\validation.py:188: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  method.predict_batch(torch.from_numpy(images[i:i + 1]).to(device))
+[  160.3s] [patchcore_r18/p3_r0.1/pcb4] proxy scored: median 27.6 ms/image; process peak commit 2769 MB
+
+===== 2026-12-20 13:03:30 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --evaluate patchcore_r18 p3_r0.1 pcb4
+[patchcore_r18/p3_r0.1/pcb4] [default] proxy image AUROC 0.8891 AUPRO 0.9152 S 0.9021

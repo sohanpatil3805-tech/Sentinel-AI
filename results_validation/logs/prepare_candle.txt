@@ -1,0 +1,4 @@
+[cache] decoding 900 images of candle to 256x256
+[proxy] building candle: 90 held-out normals x 2 synthetic defects
+
+===== 2026-12-20 12:35:20 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --prepare candle

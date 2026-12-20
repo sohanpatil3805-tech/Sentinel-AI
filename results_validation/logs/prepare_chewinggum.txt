@@ -1,0 +1,4 @@
+[cache] decoding 453 images of chewinggum to 256x256
+[proxy] building chewinggum: 45 held-out normals x 2 synthetic defects
+
+===== 2026-12-20 12:35:23 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --prepare chewinggum

@@ -1,0 +1,10 @@
+
+===== 2026-12-20 14:45:15 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --job patchcore_r18 pcb3 --results-dir results_final --checkpoint-dir checkpoints\final
+[    0.1s] [patchcore_r18/pcb3] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1108 MB after loading CUDA; system commit free 5829 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.3s] [patchcore_r18/pcb3] data: 815 fit / 90 held-out normal / 201 test (100 anomalous)
+[    1.6s] [patchcore_r18/pcb3] loaded fitted model from checkpoints\final\patchcore_r18\pcb3.pt
+[    9.9s] [patchcore_r18/pcb3] test pass: 201 images, median 26.8 ms/image; GPU peak 302 MB reserved
+[    9.9s] [patchcore_r18/pcb3] saved predictions; process peak RAM 1507 MB, peak commit 2399 MB
+
+===== 2026-12-20 14:45:27 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --evaluate patchcore_r18 pcb3 --results-dir results_final --checkpoint-dir checkpoints\final
+[patchcore_r18/pcb3] [default] image AUROC 0.9406 AP 0.9420 F1 0.7882 | pixel AUROC 0.9882 AP 0.1906 AUPRO 0.8662 F1 0.1985

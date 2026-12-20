@@ -1,0 +1,10 @@
+
+===== 2026-12-20 14:43:28 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --job patchcore_r18 fryum --results-dir results_final --checkpoint-dir checkpoints\final
+[    0.1s] [patchcore_r18/fryum] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1107 MB after loading CUDA; system commit free 5779 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/fryum] data: 405 fit / 45 held-out normal / 150 test (100 anomalous)
+[    1.6s] [patchcore_r18/fryum] loaded fitted model from checkpoints\final\patchcore_r18\fryum.pt
+[    4.6s] [patchcore_r18/fryum] test pass: 150 images, median 13.0 ms/image; GPU peak 240 MB reserved
+[    4.6s] [patchcore_r18/fryum] saved predictions; process peak RAM 1392 MB, peak commit 2294 MB
+
+===== 2026-12-20 14:43:36 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --evaluate patchcore_r18 fryum --results-dir results_final --checkpoint-dir checkpoints\final
+[patchcore_r18/fryum] [default] image AUROC 0.9216 AP 0.9643 F1 0.7578 | pixel AUROC 0.9643 AP 0.4645 AUPRO 0.8498 F1 0.4573

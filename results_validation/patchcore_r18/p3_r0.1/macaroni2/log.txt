@@ -1,0 +1,17 @@
+
+===== 2026-12-20 12:47:16 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --job patchcore_r18 p3_r0.1 macaroni2
+[    0.4s] [patchcore_r18/p3_r0.1/macaroni2] fit 810 training normals; proxy 270 images (180 synthetic defects); settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    3.2s] [patchcore_r18/p3_r0.1/macaroni2] pass 1: 829440 patches from 810 images in 1.5s; projected features 202 MB; selecting 82944
+[   43.0s] [patchcore_r18/p3_r0.1/macaroni2] coreset 20000/82944 (40s)
+[   84.6s] [patchcore_r18/p3_r0.1/macaroni2] coreset 40000/82944 (81s)
+[  119.2s] [patchcore_r18/p3_r0.1/macaroni2] coreset 60000/82944 (116s)
+[  154.1s] [patchcore_r18/p3_r0.1/macaroni2] coreset 80000/82944 (151s)
+[  159.4s] [patchcore_r18/p3_r0.1/macaroni2] coreset selected in 156.3s
+[  160.6s] [patchcore_r18/p3_r0.1/macaroni2] memory bank 82944 x 384 = 121.5 MB (pass 2 1.2s)
+[  160.8s] [patchcore_r18/p3_r0.1/macaroni2] fit done in 158.9s; GPU peak 380 MB reserved; lowest free system commit 4307 MB
+D:\Industrial-Anomaly-Detection\src\validation.py:188: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  method.predict_batch(torch.from_numpy(images[i:i + 1]).to(device))
+[  168.4s] [patchcore_r18/p3_r0.1/macaroni2] proxy scored: median 27.2 ms/image; process peak commit 2774 MB
+
+===== 2026-12-20 12:50:08 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --evaluate patchcore_r18 p3_r0.1 macaroni2
+[patchcore_r18/p3_r0.1/macaroni2] [default] proxy image AUROC 0.9453 AUPRO 0.9621 S 0.9537

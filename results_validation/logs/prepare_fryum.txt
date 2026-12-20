@@ -1,0 +1,4 @@
+[cache] decoding 450 images of fryum to 256x256
+[proxy] building fryum: 45 held-out normals x 2 synthetic defects
+
+===== 2026-12-20 12:35:24 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --prepare fryum

@@ -1,0 +1,143 @@
+{
+  "protocol_version": 1,
+  "frozen": "2026-12-20",
+  "status": "Frozen before any stage-3 validation run or stage-4 test run. Changes only by a dated, logged amendment made before the stage it affects; never after looking at final test results.",
+  "dataset": {
+    "name": "VisA",
+    "split": "split_csv/1cls.csv (official one-class split, unchanged)",
+    "categories": ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4", "pipe_fryum"],
+    "image_size": 256,
+    "image_resize": "Pillow bilinear straight to 256x256 (no centre crop)",
+    "mask_binarisation": "any nonzero value is a defect (VisA masks store instance ids 0..8)",
+    "mask_resize": "nearest neighbour to 256x256",
+    "evaluation_resolution": 256
+  },
+  "data_roles": {
+    "fit": "official training normals minus the held-out subset (90%, seed 0); the only data any model is fitted on",
+    "heldout": "10% of the official training normals (seed 0, src/data.split_train_val); never used for fitting; used for thresholds and as the base of the proxy validation set",
+    "proxy_validation": "held-out normals plus synthetic defects made from them (src/synthetic.py); used only for stage-3 model selection; a proxy, not real validation data",
+    "test": "official test split; used once, in stage 4, to evaluate frozen configurations; never used to choose anything"
+  },
+  "result_sets": {
+    "trial": {"location": "results/", "categories": ["pipe_fryum", "pcb3"], "note": "trial of 2026-12-20 with the baseline settings; its test results were viewed before this protocol was frozen and were not used for any selection; kept unchanged and reported only as trial results"},
+    "validation": {"location": "results_validation/", "note": "stage 3: proxy-validation metrics of every candidate on every category"},
+    "final_test": {"location": "results_final/", "note": "stage 4: one fresh run of every frozen configuration on all 12 categories with the frozen code"}
+  },
+  "test_categories_already_seen": ["pipe_fryum", "pcb3"],
+  "test_categories_untouched": ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb4"],
+  "thresholds": {
+    "image": "99th percentile (numpy linear interpolation) of the held-out normal image scores",
+    "pixel": "99th percentile of the held-out normal images' maximum anomaly-map values",
+    "rule": "anomalous when value > threshold, compared in float64",
+    "source": "held-out normals only, for validation and test alike"
+  },
+  "metrics": {
+    "primary": {
+      "detection": "image AUROC, mean over categories",
+      "localisation": "AUPRO up to FPR 0.3, mean over categories"
+    },
+    "secondary": ["image AP", "pixel AP", "pixel AUROC", "image and pixel F1, precision, recall at the held-out thresholds", "inference latency, peak GPU and commit memory"],
+    "aupro": {
+      "fpr_limit": 0.3,
+      "regions": "8-connected components of each image's 256x256 (nearest-resized) ground-truth mask; each region weighted equally",
+      "fpr_denominator": "all defect-free pixels of all evaluated images",
+      "normalisation": "area up to the limit (linear interpolation at the limit) divided by 0.3",
+      "justification": "In the completed review, a full-resolution reference AUPRO (maps upsampled to original size, regions at full resolution) showed that both 256-px region definitions (components of the 256-px mask; full-resolution regions carried to 256 px) approximate the reference with biases in opposite directions; the 256-px-components definition kept the reference's two-category ranking while the alternative did not. It is the common reduced-resolution convention and uses the same code path for proxy and test. VisA instance ids are not the standard definition (official tools binarise masks).",
+      "sensitivity_analysis": "stage 5 also reports a full-resolution reference AUPRO per method and category (CPU, from saved maps; session_2026-12-20/review_resumed/checks/verify-metrics/v_aupro.py method), as a secondary column",
+      "interpretation": "AUPRO differences below about 0.01 are within the 256-px resolution effect and are not interpreted as real differences"
+    }
+  },
+  "proxy_validation": {
+    "generator": "src/synthetic.py",
+    "generator_version": 2,
+    "seed": 0,
+    "per_heldout_image": 2,
+    "defect_families": ["scratch", "spot", "texture", "cutpaste", "missing"],
+    "family_assignment": "cycled over held-out images so each family is used about equally often",
+    "area_px_at_256": [12, 1600],
+    "min_pixel_change": 3,
+    "min_mean_change": 10,
+    "placement": "centred on the object, confined to the object's foreground widened by 2 px",
+    "masks": "exactly the single 8-connected region of changed pixels; every other pixel unchanged",
+    "evaluated_with": "the same metric code as the test set (src/metrics.py) and the same AUPRO regions",
+    "caveat": "Synthetic defects are a validation proxy, not a substitute for real validation data. Proxy rankings may not transfer to real defects; after stage 4 the rank agreement between proxy and test is reported as a diagnostic only."
+  },
+  "candidates": {
+    "note": "Fixed grid declared before any proxy result. Baseline = the trial settings in src/config.py. Options marked stage3_code need implementation in stage 3 (tests first); their exact definitions are fixed here.",
+    "padim": [
+      {"name": "baseline", "settings": {}},
+      {"name": "dims200", "settings": {"n_dims": 200}, "stage3_code": "covariance accumulation in position chunks so peak GPU memory stays below about 1 GB"},
+      {"name": "wrn50_dims100", "settings": {"backbone": "wide_resnet50_2", "n_dims": 100}}
+    ],
+    "patchcore_r18": {
+      "grid": {"neighbourhood": [3, 5], "coreset_ratio": [0.1, 0.01], "image_scoring": ["nn", "reweighted"]},
+      "baseline": {"neighbourhood": 3, "coreset_ratio": 0.1, "image_scoring": "nn"},
+      "stage3_code": "neighbourhood = size of the local average pooling (stride 1, same padding); reweighted = the PatchCore paper's image-score reweighting with b = 9 nearest bank neighbours of the most anomalous patch's nearest neighbour (anomaly map unchanged); nn and reweighted share one fitted bank"
+    },
+    "patchcore_wrn50": {
+      "grid": {"neighbourhood": [3, 5], "coreset_ratio": [0.1, 0.01], "image_scoring": ["nn", "reweighted"]},
+      "baseline": {"neighbourhood": 3, "coreset_ratio": 0.1, "image_scoring": "nn"}
+    },
+    "cae": [
+      {"name": "baseline", "settings": {}},
+      {"name": "latent64", "settings": {"latent_channels": 64}, "optional": "run only if approved at stage 3 (about 2 h)"}
+    ],
+    "fixed_choices": ["CAE primary map stays 1 - SSIM (declared before any result)", "thresholds and metric definitions as above", "no per-category settings"],
+    "excluded_for_memory": ["inputs larger than 256", "coreset 0.25 for WRN50", "PaDiM WRN50 with 550 dims"]
+  },
+  "selection_rule": {
+    "unit": "one setting per method family, chosen across all 12 categories (never per category)",
+    "proxy_score": "S = 0.5 * proxy image AUROC + 0.5 * proxy AUPRO@0.3 per category; family score = mean of S over the 12 categories",
+    "replace_baseline_only_if": "the paired bootstrap 95% interval of (candidate mean S - baseline mean S), resampling proxy images within categories (B = 2000, same method as below), lies entirely above 0",
+    "if_several_qualify": "highest mean S; within 0.002 of each other, the one with lower median inference latency",
+    "otherwise": "keep the baseline",
+    "uses": "proxy validation only; the trial test results and any test data are never used"
+  },
+  "final_test": {
+    "configurations": "the 4 baseline methods (padim, patchcore_r18, patchcore_wrn50, cae) plus the selected setting of each family if it differs from its baseline",
+    "categories": "all 12, fresh runs with the frozen code into results_final/ (trial results are not reused)",
+    "runs": "one pass; no setting, threshold or method choice may change after any final test result is seen",
+    "memory_failures": "recorded; a changed setting needed to run a job is reported as a deviation for that job"
+  },
+  "reporting": {
+    "per_category": "every metric with its 95% bootstrap interval",
+    "overall": ["mean over all 12 categories with 95% interval", "mean over the 10 untouched categories with 95% interval"],
+    "robustness": "a conclusion is stated only if the 12-category and 10-category results agree; otherwise both are reported and the conclusion is marked not robust",
+    "labels": "trial, proxy-validation and final-test results are kept in separate sections and never mixed in one table",
+    "strongest_method": "highest mean primary metric (detection and localisation separately); called strongest only if the paired 95% interval of its difference from the runner-up excludes 0, otherwise reported as statistically tied",
+    "post_hoc": "any analysis decided after seeing final test results is labelled exploratory"
+  },
+  "bootstrap": {
+    "implementation": "src/bootstrap.py",
+    "resamples": 2000,
+    "seed": "numpy SeedSequence([0, category index]) per category",
+    "unit": "whole images, with replacement, within each category, stratified by label (normal and anomalous counts fixed)",
+    "pairing": "the same resampled indices for every method of a category",
+    "interval": "percentile, 2.5th to 97.5th",
+    "category_mean": "per-resample mean over categories",
+    "thresholds": "held fixed (from held-out normals); intervals reflect test-sampling variability only, not threshold or training-seed variability",
+    "pixel_metrics": "per-image histograms over quantile bin edges (negatives, positives, negatives overlapping the positive range; 16384 per class, refined 4x once if needed); validated before use against exact metrics with unit weights and two resamples (explicitly duplicated datasets), tolerance 1e-4",
+    "point_estimates": "always the exact metrics from src/metrics.py"
+  },
+  "reproducibility": {
+    "seeds": {"split_and_models": 0, "proxy_generator": 0, "bootstrap": 0},
+    "provenance": "SHA-256 of run.py + src/**/*.py and of this file recorded in every inference.json and metrics.json (src/provenance.py)",
+    "settings": "full method settings saved in every result and checkpoint",
+    "environment": "requirements.txt plus versions recorded per job",
+    "nondeterminism": "cuDNN is not forced deterministic; small run-to-run differences are possible and are bounded by an optional seed study",
+    "optional_seed_study": "3 seeds of the random parts (PaDiM channels, PatchCore projection and start points, CAE initialisation and batches) in stage 4, reported separately from the bootstrap, never used for selection; run only if approved"
+  },
+  "memory_rules": [
+    "one GPU job at a time; no other torch process while a job runs",
+    "OPENBLAS_NUM_THREADS=1 for every step",
+    "check free system commit >= about 5000 MB before stage 3 or 4 starts",
+    "a memory failure is recorded and never retried with identical settings"
+  ],
+  "prohibited": [
+    "tuning any hyperparameter or threshold on test results",
+    "choosing methods or variants after seeing final test results",
+    "per-category settings",
+    "rerunning the final test with changed settings, except a documented memory-failure deviation",
+    "using VisA 2-class splits (their anomalies overlap the 1-class test set)"
+  ]
+}

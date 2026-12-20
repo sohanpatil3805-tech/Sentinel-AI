@@ -1,0 +1,36 @@
+
+===== 2026-12-20 14:42:39 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report candle --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\candle.png
+
+===== 2026-12-20 14:42:56 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report capsules --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\capsules.png
+
+===== 2026-12-20 14:43:10 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report cashew --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\cashew.png
+
+===== 2026-12-20 14:43:24 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report chewinggum --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\chewinggum.png
+
+===== 2026-12-20 14:43:38 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report fryum --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\fryum.png
+
+===== 2026-12-20 14:44:00 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report macaroni1 --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\macaroni1.png
+
+===== 2026-12-20 14:44:21 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report macaroni2 --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\macaroni2.png
+
+===== 2026-12-20 14:44:46 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report pcb1 --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\pcb1.png
+
+===== 2026-12-20 14:45:08 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report pcb2 --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\pcb2.png
+
+===== 2026-12-20 14:45:30 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report pcb3 --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\pcb3.png
+
+===== 2026-12-20 14:45:52 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report pcb4 --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\pcb4.png
+
+===== 2026-12-20 14:46:06 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --report pipe_fryum --results-dir results_final --checkpoint-dir checkpoints\final
+[figure] results_final\figures\pipe_fryum.png

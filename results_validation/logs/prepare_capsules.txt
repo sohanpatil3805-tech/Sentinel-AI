@@ -1,0 +1,4 @@
+[cache] decoding 542 images of capsules to 256x256
+[proxy] building capsules: 54 held-out normals x 2 synthetic defects
+
+===== 2026-12-20 12:35:21 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --prepare capsules

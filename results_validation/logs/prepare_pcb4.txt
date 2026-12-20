@@ -1,0 +1,4 @@
+[cache] decoding 904 images of pcb4 to 256x256
+[proxy] building pcb4: 90 held-out normals x 2 synthetic defects
+
+===== 2026-12-20 12:35:39 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run_validation.py --prepare pcb4

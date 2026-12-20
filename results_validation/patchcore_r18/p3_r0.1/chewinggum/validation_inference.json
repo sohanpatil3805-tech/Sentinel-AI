@@ -1,0 +1,91 @@
+{
+  "stage": 3,
+  "family": "patchcore_r18",
+  "job": "p3_r0.1",
+  "category": "chewinggum",
+  "config": {
+    "kind": "patchcore",
+    "backbone": "resnet18",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "coreset_ratio": 0.1,
+    "proj_dim": 128,
+    "n_start": 10,
+    "batch_size": 8,
+    "nn_chunk_mb": 64,
+    "neighbourhood": 3,
+    "image_scoring": "nn"
+  },
+  "candidates": [
+    {
+      "name": "p3_r0.1_nn",
+      "variant": "default"
+    }
+  ],
+  "variants": [
+    "default"
+  ],
+  "map_of": {
+    "default": "default"
+  },
+  "fit": {
+    "n_train": 408,
+    "patches_total": 417792,
+    "bank_patches": 41779,
+    "dim": 384,
+    "bank_mb": 61.2,
+    "grid": [
+      32,
+      32
+    ],
+    "extract_seconds": 0.96,
+    "coreset_seconds": 37.45,
+    "gather_seconds": 0.58,
+    "seconds": 38.99,
+    "ram_peak_mb": 1689.3,
+    "commit_peak_mb": 2445.2,
+    "system_ram_available_min_mb": 5188.7,
+    "system_commit_available_min_mb": 3406.8,
+    "gpu_peak_allocated_mb": 208.6,
+    "gpu_peak_reserved_mb": 244.0
+  },
+  "data": {
+    "n_fit": 408,
+    "n_proxy": 135,
+    "n_synthetic": 90,
+    "generator_version": 3
+  },
+  "proxy_sha256": "0de04fb008969bb16feac80329bd6ddd8f1f0202f80d86adad9c967b73d9a385",
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "numpy": "2.5.5"
+  },
+  "resources": {
+    "proxy": {
+      "seconds": 1.95,
+      "ram_peak_mb": 1800.3,
+      "commit_peak_mb": 2651.3,
+      "system_ram_available_min_mb": 5186.2,
+      "system_commit_available_min_mb": 3269.1,
+      "gpu_peak_allocated_mb": 211.6,
+      "gpu_peak_reserved_mb": 240.0,
+      "latency_ms_median": 14.105000000199652
+    },
+    "model_mb": 61.2,
+    "process_peak_ram_mb": 1800.9,
+    "process_peak_commit_mb": 2652.1
+  },
+  "provenance": {
+    "code_sha256": "e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780",
+    "code_files": 23,
+    "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45"
+  },
+  "started": "2026-12-20 12:41:45",
+  "finished": "2026-12-20 12:42:28"
+}

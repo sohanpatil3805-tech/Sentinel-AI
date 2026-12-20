@@ -3,43 +3,51 @@
 This project implements and evaluates PatchCore with a frozen ResNet18 backbone for industrial
 anomaly detection on all 12 categories of the VisA dataset.
 
-This repository contains the demonstration: a small website that presents the results and lets you
-score your own images with the trained models.
+On the official VisA test split, over the 12 categories, with 95% bootstrap confidence intervals:
 
-- **Project page** (`/`): official test results for the 12 VisA categories, with 95% bootstrap
-  confidence intervals, example detections and the method's limitations.
-  Mean image AUROC is 0.918 [0.906, 0.929] and mean AUPRO is 0.881 [0.870, 0.893].
-- **Try your own image** (`/try`): upload a photo, pick the matching category and get an anomaly
-  score, a normal or anomalous verdict, and a heatmap showing where the model sees a defect.
+| Metric | Mean over 12 categories | Mean over the 10 categories never seen before testing |
+|---|---|---|
+| Image AUROC | 0.918 [0.906, 0.929] | 0.908 [0.895, 0.922] |
+| AUPRO (pixel level) | 0.881 [0.870, 0.893] | 0.877 [0.864, 0.889] |
 
-The models are the frozen checkpoints from the project's final evaluation. Nothing is trained, and
-uploaded images stay in memory: they are never saved.
+The full write-up is [reports/FINAL_REPORT.md](reports/FINAL_REPORT.md).
 
-## What you need
+The repository includes a **demo website** that presents these results and lets you score your own
+images with the 12 trained models.
 
-- Python 3.13 (3.11 or newer should also work)
-- About 1.3 GB of disk for the checkpoints, plus the Python packages (about 1 GB for the CPU version
-  of PyTorch, about 4.5 GB for the CUDA version)
-- No GPU is required. Scoring one image took about 0.25 s on a laptop CPU and 0.03 s on an NVIDIA GPU.
-  CPU and GPU scores can differ in the fourth decimal place; the verdicts are the same.
+## Run the demo
 
-## Setup
+### What you need
 
-**1. Get the code**
+- **Git and Git LFS.** The 12 model checkpoints (1.17 GB) are stored with Git LFS. Install it from
+  <https://git-lfs.com> (Git for Windows usually includes it), then run `git lfs install` once.
+- **Python 3.13** (3.11 or newer should also work).
+- **Disk:** about 1.3 GB for the repository, plus the Python packages: about 1 GB with the CPU build of
+  PyTorch, or about 4.5 GB with the CUDA build.
+- **GPU:** not required. One image takes about 0.25 s on a laptop CPU and 0.03 s on an NVIDIA GPU.
+
+### 1. Clone
 
 ```powershell
+git lfs install
 git clone https://github.com/sohanpatil3805-tech/Sentinel-AI.git
 cd Sentinel-AI
 ```
 
-**2. Create an environment and install the packages**
+The clone downloads the checkpoints, so it takes a while. **Please clone once and keep your copy.**
+The free GitHub plan allows about 8 full checkpoint downloads per month for the whole team.
+
+If you cloned before installing Git LFS, the `.pt` files are small placeholders. Install Git LFS,
+then run `git lfs pull` in the folder.
+
+### 2. Install the packages
 
 Windows (PowerShell):
 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r demo_app/requirements.txt
 ```
 
 Linux or macOS:
@@ -47,110 +55,87 @@ Linux or macOS:
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r demo_app/requirements.txt
 ```
 
-*Optional, for an NVIDIA GPU:* run this before the `requirements.txt` line:
+*Optional, for an NVIDIA GPU:* run this before the requirements line:
 
 ```
 python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
 ```
 
-**3. Download the model checkpoints**
-
-The 12 checkpoint files (1.23 GB in total) are too large for GitHub, so they are shared on Google Drive:
-
-> **Checkpoints:** <GOOGLE_DRIVE_LINK>
-
-Put all 12 `.pt` files directly in the `checkpoints/` folder, for example `checkpoints/pcb1.pt`.
-
-**4. Check the downloads (recommended)**
+### 3. Start the website
 
 ```powershell
-Get-Content checkpoints.sha256 | ForEach-Object {
-  $hash, $file = $_ -split '\s+', 2
-  $ok = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower() -eq $hash
-  "{0}  {1}" -f ($(if ($ok) {'OK  '} else {'FAIL'}), $file)
-}
-```
-
-On Linux, macOS or Git Bash, run `sha256sum -c checkpoints.sha256` instead. Every line should say OK.
-The demo also checks each file's hash before loading it and refuses a file that doesn't match.
-
-## Run
-
-```powershell
-python app.py
+python demo_app/app.py
 ```
 
 Then open <http://127.0.0.1:5000>. Stop the server with Ctrl+C.
 
+- **Project page** (`/`): results per category, example detections from the test set, and the method's
+  limitations.
+- **Try your own image** (`/try`): choose a category, upload a JPG or PNG, and get an anomaly score, a
+  normal or anomalous verdict, and a heatmap of where the model sees a defect.
+
 The first image you score takes 20–60 seconds. In that time the model process starts, torchvision
-downloads the ImageNet ResNet18 backbone (47 MB, once per computer) and the category's checkpoint is
-loaded. After that, each image takes about a second or less. Switching to another category loads its
-checkpoint, which takes a few seconds.
+downloads the ImageNet ResNet18 backbone (47 MB, once per computer) and the checkpoint loads. After
+that, each image takes about a second or less.
 
-## Using "Try your own image"
+**Choosing images:** each model knows only normal photos of its own product. Use the matching category,
+for example `pcb1` for that circuit board. Photos taken differently from VisA (other lighting, angle,
+background or zoom) are often flagged even when the object has no defect. Results on your own images are
+exploratory and not part of the evaluation. Uploaded images stay in memory and are never saved.
 
-1. Choose the category that matches the object in your photo, for example `pcb1` for that circuit board.
-   Each model only knows its own object; a photo of something else will usually be flagged.
-2. Upload a JPG or PNG (up to 20 MB). It is resized to 256×256, as in training.
-3. Read the result:
-   - **Score** compared with the category's **threshold**. Above the threshold the image is flagged as
-     anomalous. The threshold is the 99th percentile of the scores of normal images held out in training.
-   - **Heatmap**: blue means as normal as the typical held-out normal image; red means at or above the
-     category's pixel threshold, where the model considers a region anomalous.
+**Settings (optional):** copy `.env.example` to `.env` to change the port (`DEMO_PORT`) or the host, or to
+use a separate Python for the model (`MODEL_PYTHON`). There are no passwords or keys; don't commit `.env`.
 
-The results on your own images are for exploration only. Photos taken differently from VisA (other
-lighting, angle, background or zoom) are often flagged even when the object has no defect.
+### Troubleshooting
 
-## Settings (optional)
-
-Defaults work without any configuration. To change them, copy `.env.example` to `.env` and fill in
-only what you need:
-
-| Setting | Default | Meaning |
-|---|---|---|
-| `DEMO_HOST` | `127.0.0.1` | Address of the website. Use `0.0.0.0` only on a network you trust. |
-| `DEMO_PORT` | `5000` | Port of the website |
-| `MODEL_PYTHON` | the Python running `app.py` | A different Python with PyTorch, if Flask and PyTorch are in separate environments |
-| `CHECKPOINT_DIR` | `checkpoints` | Folder with the 12 `.pt` files |
-| `DATA_DIR` | `data` | Folder with the saved results, thresholds and figures |
-
-There are no passwords or API keys. Don't commit your `.env`; `.gitignore` already excludes it.
+| Message or problem | Fix |
+|---|---|
+| "…is only a Git LFS placeholder" | Install Git LFS, then run `git lfs pull` |
+| "…does not match its frozen hash" | The file is incomplete or changed: run `git lfs pull`, or `git checkout -- checkpoints` |
+| "the model process did not start" | PyTorch is missing. Check with `python -c "import torch"`, or set `MODEL_PYTHON` in `.env` |
+| The first upload seems stuck | Wait up to a minute while the backbone downloads (internet needed once) |
+| Port 5000 is already in use | Put `DEMO_PORT=5050` in `.env` |
 
 ## What's in the repository
 
+| Folder or file | Contents |
+|---|---|
+| `demo_app/` | The demo website (Flask) and its model process |
+| `src/` | The project's code: data loading, PatchCore, PaDiM and CAE methods, metrics, evaluation |
+| `run.py`, `run_validation.py` | Research pipeline entry points (need the VisA dataset) |
+| `tests/` | Unit tests |
+| `checkpoints/validation/patchcore_r18/p3_r0.1/` | The 12 frozen PatchCore ResNet18 checkpoints (Git LFS) |
+| `protocol/` | Frozen evaluation protocol, its amendments, and the checkpoint hash list |
+| `results_validation/` | Stage 3: proxy validation used to select the model |
+| `results_final/` | Stage 4: official test predictions, metrics and figures (anomaly maps not included) |
+| `results_final_analysis/` | Stage 5: bootstrap confidence intervals and final tables |
+| `reports/` | Final report, decisions, deviations and audits |
+
+**Not included:** the VisA dataset, earlier experiments (`results/`), the stage-4 anomaly maps (540 MB)
+and working files. The demo doesn't need any of them.
+
+Files are stored byte-for-byte, so the SHA-256 lists still verify after cloning, for example
+`protocol/stage4_frozen_checkpoints.sha256`. The 12 `maps_default.npy` lines in
+`results_final/manifest.sha256` will report missing files, because the maps aren't included.
+
+## Rerunning the research (optional)
+
+This needs the VisA dataset, downloaded from its official source into `VisA/`, and the full research
+environment (`requirements.txt`, CUDA build of PyTorch). The unit tests run without the dataset if the
+tests that read it are skipped:
+
+```powershell
+python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+python -m pytest -k "not official_split_counts and not paths_masks and not annotations_cover and not real_masks"
 ```
-app.py                 the website (Flask)
-infer_worker.py        model process used by /try (PyTorch)
-templates/, static/    page templates and style sheet
-src/                   the project's model code (PatchCore, ResNet18 features, image loading)
-data/results/          saved official test metrics and validation summary
-data/thresholds/       each category's metrics.json, which holds its decision thresholds
-data/figures/          saved example detections from the official test set
-checkpoints/           put the downloaded .pt files here (not in Git)
-checkpoints.sha256     SHA-256 of the 12 checkpoints
-CHECKPOINTS_MANIFEST.md  checkpoint names, sizes and hashes
-```
-
-The VisA dataset itself is **not** needed to run the demo, and is not included.
-
-## Troubleshooting
-
-- **"checkpoint … was not found"**: the `.pt` file isn't in `checkpoints/`, or `CHECKPOINT_DIR` points elsewhere.
-- **"does not match its SHA-256"**: the download is incomplete or a different file. Download it again.
-- **"the model process did not start"**: PyTorch isn't installed in the Python that runs the model. Check
-  `python -c "import torch; print(torch.__version__)"`, or set `MODEL_PYTHON`.
-- **The first upload seems stuck**: wait up to a minute; it is downloading the backbone weights. A
-  computer without internet access needs `resnet18-f37072fd.pth` copied into the torch hub cache
-  (`~/.cache/torch/hub/checkpoints/`).
-- **Port 5000 is in use**: set `DEMO_PORT=5050` in `.env`.
 
 ## Credits
 
-- Dataset: VisA, *SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and
-  Segmentation* (Zou et al., ECCV 2022), released under CC BY 4.0. The example figures in
-  `data/figures/` contain VisA images.
-- Method: PatchCore, *Towards Total Recall in Industrial Anomaly Detection* (Roth et al., CVPR 2022),
-  reimplemented in this project with an ImageNet ResNet18 backbone.
+- **Dataset:** VisA, *SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and
+  Segmentation* (Zou et al., ECCV 2022), released under CC BY 4.0. The figures in `results_final/figures/`
+  contain VisA images.
+- **Method:** PatchCore, *Towards Total Recall in Industrial Anomaly Detection* (Roth et al., CVPR 2022),
+  reimplemented here with an ImageNet ResNet18 backbone.

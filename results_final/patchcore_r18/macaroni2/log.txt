@@ -1,0 +1,10 @@
+
+===== 2026-12-20 14:44:06 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --job patchcore_r18 macaroni2 --results-dir results_final --checkpoint-dir checkpoints\final
+[    0.1s] [patchcore_r18/macaroni2] GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU; this process commits 1107 MB after loading CUDA; system commit free 5843 of 17101 MB; settings {'kind': 'patchcore', 'backbone': 'resnet18', 'layers': ['layer2', 'layer3'], 'coreset_ratio': 0.1, 'proj_dim': 128, 'n_start': 10, 'batch_size': 8, 'nn_chunk_mb': 64, 'neighbourhood': 3, 'image_scoring': 'nn'}
+[    0.2s] [patchcore_r18/macaroni2] data: 810 fit / 90 held-out normal / 200 test (100 anomalous)
+[    1.5s] [patchcore_r18/macaroni2] loaded fitted model from checkpoints\final\patchcore_r18\macaroni2.pt
+[    9.7s] [patchcore_r18/macaroni2] test pass: 200 images, median 26.8 ms/image; GPU peak 300 MB reserved
+[    9.8s] [patchcore_r18/macaroni2] saved predictions; process peak RAM 1506 MB, peak commit 2415 MB
+
+===== 2026-12-20 14:44:18 D:\venvs\visa-patchcore\Scripts\python.exe -u D:\Industrial-Anomaly-Detection\run.py --evaluate patchcore_r18 macaroni2 --results-dir results_final --checkpoint-dir checkpoints\final
+[patchcore_r18/macaroni2] [default] image AUROC 0.7416 AP 0.7402 F1 0.3252 | pixel AUROC 0.9718 AP 0.0335 AUPRO 0.8686 F1 0.0890

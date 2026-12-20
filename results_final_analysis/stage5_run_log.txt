@@ -1,0 +1,14 @@
+[stage5] candle: done in 34s
+[stage5] capsules: done in 29s
+[stage5] cashew: done in 26s
+[stage5] chewinggum: done in 33s
+[stage5] fryum: done in 29s
+[stage5] macaroni1: done in 35s
+[stage5] macaroni2: done in 48s
+[stage5] pcb1: done in 49s
+[stage5] pcb2: done in 37s
+[stage5] pcb3: done in 38s
+[stage5] pcb4: done in 36s
+[stage5] pipe_fryum: done in 34s
+checks failed: none
+exit 0
