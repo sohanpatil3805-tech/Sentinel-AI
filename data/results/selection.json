@@ -1,0 +1,168 @@
+{
+  "label": "PROXY VALIDATION (synthetic defects on held-out normals), not test results",
+  "provenance": {
+    "code_sha256": "e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780",
+    "code_files": 23,
+    "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45"
+  },
+  "expected": {
+    "generator_version": 3,
+    "protocol_sha256": "0de167d3790c400a7040d3243e562520d5e8fbae58ea05d5a6e3619b82ddba45"
+  },
+  "categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "pipe_fryum"
+  ],
+  "families": {
+    "patchcore_r18": {
+      "family": "patchcore_r18",
+      "baseline": "p3_r0.1_nn",
+      "selected": "p3_r0.1_nn",
+      "reason": "the only candidate of this family (the protocol lists no alternative)",
+      "candidates": [
+        {
+          "candidate": "p3_r0.1_nn",
+          "job": "p3_r0.1",
+          "variant": "default",
+          "mean_S": 0.9330700043603329,
+          "S_ci": [
+            0.9262644784643498,
+            0.9402163191530494
+          ],
+          "latency_ms_median": 27.341074999640114,
+          "baseline": true
+        }
+      ],
+      "per_category": {
+        "p3_r0.1_nn": {
+          "candle": {
+            "S": 0.9938663830615981,
+            "img_auroc": 0.9999382716049383,
+            "img_ap": 0.9999693063228974,
+            "pix_auroc": 0.9963257535885854,
+            "pix_ap": 0.437504773846173,
+            "aupro": 0.9877944945182578
+          },
+          "capsules": {
+            "S": 0.7528132345976952,
+            "img_auroc": 0.7016460905349794,
+            "img_ap": 0.8447391871300287,
+            "pix_auroc": 0.9547637188638282,
+            "pix_ap": 0.3013943781041968,
+            "aupro": 0.8039803786604109
+          },
+          "cashew": {
+            "S": 0.9837365232204095,
+            "img_auroc": 0.9883950617283951,
+            "img_ap": 0.9946724911765712,
+            "pix_auroc": 0.9945416244580934,
+            "pix_ap": 0.4059687442582684,
+            "aupro": 0.9790779847124239
+          },
+          "chewinggum": {
+            "S": 0.9931102413972073,
+            "img_auroc": 0.999753086419753,
+            "img_ap": 0.9998778998778995,
+            "pix_auroc": 0.9967313946277365,
+            "pix_ap": 0.3909708097727297,
+            "aupro": 0.9864673963746614
+          },
+          "fryum": {
+            "S": 0.9777703008835847,
+            "img_auroc": 0.9755555555555555,
+            "img_ap": 0.9879745343575127,
+            "pix_auroc": 0.9955306997750011,
+            "pix_ap": 0.4922789364887448,
+            "aupro": 0.9799850462116139
+          },
+          "macaroni1": {
+            "S": 0.9838112895472745,
+            "img_auroc": 0.985462962962963,
+            "img_ap": 0.9926412191397597,
+            "pix_auroc": 0.9963106992910868,
+            "pix_ap": 0.4333833027634141,
+            "aupro": 0.982159616131586
+          },
+          "macaroni2": {
+            "S": 0.953707992856822,
+            "img_auroc": 0.9453395061728395,
+            "img_ap": 0.9767619286519078,
+            "pix_auroc": 0.9910778328079504,
+            "pix_ap": 0.3937869862799036,
+            "aupro": 0.9620764795408043
+          },
+          "pcb1": {
+            "S": 0.9092625681220006,
+            "img_auroc": 0.8948148148148148,
+            "img_ap": 0.9486467119037545,
+            "pix_auroc": 0.9855889576862731,
+            "pix_ap": 0.42093481684823075,
+            "aupro": 0.9237103214291864
+          },
+          "pcb2": {
+            "S": 0.8709620904238573,
+            "img_auroc": 0.8231481481481482,
+            "img_ap": 0.9153157783278381,
+            "pix_auroc": 0.98826144378069,
+            "pix_ap": 0.48471998832684593,
+            "aupro": 0.9187760326995664
+          },
+          "pcb3": {
+            "S": 0.884094551451132,
+            "img_auroc": 0.840462962962963,
+            "img_ap": 0.9283086991606238,
+            "pix_auroc": 0.9890261334596359,
+            "pix_ap": 0.43654021952125827,
+            "aupro": 0.9277261399393011
+          },
+          "pcb4": {
+            "S": 0.9021241477420474,
+            "img_auroc": 0.889074074074074,
+            "img_ap": 0.948533981528092,
+            "pix_auroc": 0.9871881421203018,
+            "pix_ap": 0.45761020209717274,
+            "aupro": 0.9151742214100208
+          },
+          "pipe_fryum": {
+            "S": 0.9915807290203659,
+            "img_auroc": 0.9987654320987653,
+            "img_ap": 0.9994152046783622,
+            "pix_auroc": 0.9948838303075187,
+            "pix_ap": 0.33549699755069207,
+            "aupro": 0.9843960259419664
+          }
+        }
+      }
+    }
+  },
+  "not_selected": {},
+  "inputs": {
+    "code_sha256": [
+      "e9f4302cee8de4fb93b92970dddd976e8cdafa0cef9b3ab60fe7d9230b503780"
+    ],
+    "proxy_sha256": {
+      "candle": "230d06794701e921c76b17bc708a802a77d8d4e43102f566c973c78eff5101d6",
+      "capsules": "786fc5a6522b1f2bbdfb1b60af6c16d52ba1500681bedbad3c1a162d2e60b610",
+      "cashew": "672b9d85fbfff10b689ce6a85e88cc1cf554e2f849c5851ecaaf55a19fb8b359",
+      "chewinggum": "0de04fb008969bb16feac80329bd6ddd8f1f0202f80d86adad9c967b73d9a385",
+      "fryum": "5b812230cff3464ee19c38ca140cd51df0caff78ae04b3b162ce189e5ca780fd",
+      "macaroni1": "f9ca8f3d925608474d8da6b319c59432f23022f20f3be9efe7c789fbc05ec8db",
+      "macaroni2": "f3c1970868f56cff6675fac0a998e7b84e3a662c492b376a753bfc598a3ecd24",
+      "pcb1": "522647302d199ef52a285ccc6cae5caa1bd46b561cb860d0990777387787ffe7",
+      "pcb2": "2c4849a1b0fb26abc3400e13eec9a8f67441fa4c5174e2a18613d276afee471c",
+      "pcb3": "3ee5cce45ad657934f2fe0a36164d85b41ac384a84cf0d0868bf55ad0d48f774",
+      "pcb4": "cf0956322997b89f70b18c47802f49b782c1adb53cfe9c179ae8a6dc9636ae8b",
+      "pipe_fryum": "fd5bc264ef25e2d703207feb45eec1874f26dd369a3ef8bb231ef52973a3c5a1"
+    }
+  }
+}

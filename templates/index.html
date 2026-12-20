@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Anomaly Detection | PatchCore ResNet18 on VisA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Industrial Anomaly Detection</h1>
+    <p class="subtitle">PatchCore ResNet18 &nbsp;|&nbsp; VisA Dataset</p>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#results">Results</a>
+      <a href="#demo">Image demonstration</a>
+      <a href="#categories">Category results</a>
+      <a href="#method">Methodology</a>
+      <a href="#limitations">Limitations</a>
+      <a href="{{ url_for('try_image') }}">Try your own image</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="overview">
+  <h2>Project overview</h2>
+  <p><strong>Problem.</strong> In industrial inspection, defects are rare and varied, so it is impractical to collect
+    labelled examples of every possible fault. Anomaly detection learns only from images of normal products and
+    flags anything that looks different.</p>
+  <p><strong>Objective.</strong> Evaluate one anomaly-detection method on a public benchmark under a pre-registered
+    protocol: detect which images contain a defect, and show where the defect is.</p>
+  <table class="facts">
+    <tr><th>Dataset</th><td>VisA (Zou et al., ECCV 2022), official one-class split. 12 product categories
+      (PCBs, capsules, candles, macaroni, snacks). Training uses normal images only. The test set has
+      {{ "{:,}".format(r.n_test_total) }} images: 962 normal and 1,200 anomalous.</td></tr>
+    <tr><th>Model</th><td>PatchCore with a frozen ImageNet-pretrained ResNet18 backbone (layers 2 and 3, 3&times;3
+      neighbourhood pooling, 10% coreset memory bank), 256&times;256 input, one model per category.</td></tr>
+  </table>
+</section>
+
+<section id="results">
+  <h2>Results (official test set)</h2>
+  <p>Mean over categories, with 95% bootstrap confidence intervals.</p>
+  <div class="results">
+    <div class="result">
+      <h3>All 12 categories</h3>
+      <p class="big">{{ "%.3f"|format(r.all12.img_auroc.value) }}</p>
+      <p>Image AUROC (detection)<br><span class="ci">95% CI {{ "%.3f"|format(r.all12.img_auroc.low) }}&ndash;{{ "%.3f"|format(r.all12.img_auroc.high) }}</span></p>
+      <p class="big">{{ "%.3f"|format(r.all12.aupro.value) }}</p>
+      <p>AUPRO (localisation)<br><span class="ci">95% CI {{ "%.3f"|format(r.all12.aupro.low) }}&ndash;{{ "%.3f"|format(r.all12.aupro.high) }}</span></p>
+    </div>
+    <div class="result">
+      <h3>10 categories not seen before the final test</h3>
+      <p class="big">{{ "%.3f"|format(r.untouched10.img_auroc.value) }}</p>
+      <p>Image AUROC (detection)<br><span class="ci">95% CI {{ "%.3f"|format(r.untouched10.img_auroc.low) }}&ndash;{{ "%.3f"|format(r.untouched10.img_auroc.high) }}</span></p>
+      <p class="big">{{ "%.3f"|format(r.untouched10.aupro.value) }}</p>
+      <p>AUPRO (localisation)<br><span class="ci">95% CI {{ "%.3f"|format(r.untouched10.aupro.low) }}&ndash;{{ "%.3f"|format(r.untouched10.aupro.high) }}</span></p>
+    </div>
+  </div>
+  <p>The two summaries agree within their confidence intervals{% if r.robust %} (the protocol's robustness rule
+    is met){% endif %}. The 10-category figures exclude pcb3 and pipe_fryum, whose test sets were used in an early
+    trial (see Limitations).</p>
+</section>
+
+<section id="demo">
+  <h2>Image demonstration</h2>
+  <form method="get" action="#demo" class="picker">
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      {% for c in categories %}<option value="{{ c }}"{% if c == category %} selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <button type="submit">Show</button>
+  </form>
+  <p>Saved figure from the official stage-4 evaluation. The <strong>first four rows are anomalous</strong> test images
+    (labelled with their defect type) and the <strong>last row is a normal</strong> image. Columns: original image,
+    ground truth (defect outlined in green), and the saved PatchCore anomaly map. Red marks regions the model
+    finds unusual. Under each map is its image score and whether it exceeds the decision threshold
+    (&ldquo;flagged&rdquo;).</p>
+  <p class="note">{{ category }}: image AUROC {{ "%.3f"|format(row.img_auroc) }}, AUPRO {{ "%.3f"|format(row.aupro) }}
+    on {{ row.n_test }} test images ({{ row.n_anomalous }} anomalous).
+    {% if row.exposed %}This category's test set was used in the early trial.{% endif %}</p>
+  <img class="figure" src="{{ url_for('figure', name=category) }}" alt="Saved stage-4 examples for {{ category }}">
+</section>
+
+<section id="categories">
+  <h2>Category results</h2>
+  <p>Official test set. Brackets give 95% bootstrap confidence intervals.</p>
+  <div class="table-scroll">
+  <table class="data">
+    <thead>
+      <tr><th>Category</th><th>Test images</th><th>Image AUROC</th><th>Image AP</th><th>Pixel AUROC</th>
+        <th>Pixel AP</th><th>AUPRO</th><th>ms / image</th></tr>
+    </thead>
+    <tbody>
+      {% for c in r.categories %}
+      <tr>
+        <td>{{ c.name }}{% if c.exposed %} *{% endif %}</td>
+        <td>{{ c.n_test }}</td>
+        <td>{{ "%.3f"|format(c.img_auroc) }} <span class="ci">[{{ "%.3f"|format(c.img_auroc_low) }}, {{ "%.3f"|format(c.img_auroc_high) }}]</span></td>
+        <td>{{ "%.3f"|format(c.img_ap) }}</td>
+        <td>{{ "%.3f"|format(c.pix_auroc) }}</td>
+        <td>{{ "%.3f"|format(c.pix_ap) }}</td>
+        <td>{{ "%.3f"|format(c.aupro) }} <span class="ci">[{{ "%.3f"|format(c.aupro_low) }}, {{ "%.3f"|format(c.aupro_high) }}]</span></td>
+        <td>{{ "%.1f"|format(c.latency_ms) }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="mean"><td>Mean, 12 categories</td><td>{{ "{:,}".format(r.n_test_total) }}</td>
+        <td>{{ "%.3f"|format(r.all12.img_auroc.value) }}</td><td colspan="3"></td>
+        <td>{{ "%.3f"|format(r.all12.aupro.value) }}</td><td></td></tr>
+      <tr class="mean"><td>Mean, 10 untouched categories</td><td></td>
+        <td>{{ "%.3f"|format(r.untouched10.img_auroc.value) }}</td><td colspan="3"></td>
+        <td>{{ "%.3f"|format(r.untouched10.aupro.value) }}</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">* Test set used in the early trial. Latency is the model-side median at batch size 1 on an
+    RTX 3050 laptop GPU; it excludes image loading.</p>
+</section>
+
+<section id="method">
+  <h2>Methodology</h2>
+  <h3>PatchCore</h3>
+  <p>PatchCore (Roth et al., CVPR 2022) describes each small region (patch) of an image with features from a
+    pretrained neural network. From the normal training images it builds a memory bank of typical patch features,
+    reduced to 10% of its size by coreset sampling. For a new image, each patch is compared with its nearest
+    neighbour in the memory bank: a large distance means the patch looks unlike anything seen in normal images.</p>
+  <h3>ResNet18</h3>
+  <p>ResNet18 is a compact convolutional network pretrained on ImageNet. It is used only as a fixed feature
+    extractor and is not trained further. Features from its middle layers (2 and 3) capture local texture and shape
+    at a useful level of detail.</p>
+  <h3>Anomaly scores and maps</h3>
+  <p>The patch distances form an anomaly map, which is upsampled to the image size and smoothed. The image's anomaly
+    score is the largest patch distance. A decision threshold is set from held-out normal training images only
+    (the 99th percentile of their scores), never from test images.</p>
+  <h3>Evaluation</h3>
+  <p><strong>Image AUROC</strong> measures how well the scores separate normal from anomalous images (1.0 is
+    perfect, 0.5 is chance). <strong>AUPRO</strong> measures how well the map covers each defect region, up to a
+    30% false-positive rate. The protocol was frozen before testing, and the official test set was evaluated once,
+    with fixed settings.</p>
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <h3>Proxy validation versus official test</h3>
+  <p>Before the final test, the model was checked on a <strong>proxy</strong>: synthetic defects drawn onto
+    held-out normal training images (mean proxy score {{ "%.3f"|format(r.proxy.mean_s) }},
+    proxy image AUROC {{ "%.3f"|format(r.proxy.img_auroc) }}). These are not real defects and are not test results.
+    The <strong>official results</strong> above come only from the one-time evaluation on the real VisA test set.
+    The proxy predicted the test results only moderately well (rank correlation
+    {{ "%.2f"|format(r.rank_agreement) }} across categories).</p>
+  <h3>Historical test-data exposure</h3>
+  <p>An early trial, run before the evaluation protocol was frozen, evaluated models on the official test sets of
+    <strong>pcb3 and pipe_fryum</strong>. Those trial results are kept separate and were not used to choose anything.
+    The project's history is therefore not fully test-isolated for these two categories, which is why results are
+    also reported for the 10 untouched categories.</p>
+  <h3>Recorded deviations</h3>
+  <ul>
+    <li><strong>DEV-01:</strong> before the final test, a routine run of the software tests read the official split
+      file (including test labels) and decoded 5 pipe_fryum test masks. No model processed any test image and no
+      result was computed.</li>
+    <li><strong>DEV-02:</strong> an equivalence check during the final test exceeded its tolerance for numerical
+      reasons (batch size). Its effect on the results is negligible.</li>
+  </ul>
+  <h3>Scope</h3>
+  <ul>
+    <li>Only one method was evaluated. No claim is made that PatchCore is better or worse than any other method
+      (for example a convolutional autoencoder or PaDiM).</li>
+    <li>Each model was fitted once (one random seed), so the intervals do not include training randomness.</li>
+    <li>Thresholds come from only 45&ndash;90 normal images per category, so threshold-based scores such as F1 are
+      unstable; AUROC and AUPRO are the reliable summaries.</li>
+  </ul>
+  <p class="note">Full details: reports/FINAL_REPORT.md and reports/DEVIATION_LOG.md in the project folder.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Industrial Anomaly Detection &middot; university project demonstration &middot; all figures and
+    numbers are read from saved project results</div>
+</footer>
+
+</body>
+</html>

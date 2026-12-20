@@ -1,0 +1,160 @@
+{
+  "method": "patchcore_r18",
+  "category": "pcb1",
+  "primary_variant": "default",
+  "variants": [
+    "default"
+  ],
+  "config": {
+    "kind": "patchcore",
+    "backbone": "resnet18",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "coreset_ratio": 0.1,
+    "proj_dim": 128,
+    "n_start": 10,
+    "batch_size": 8,
+    "nn_chunk_mb": 64,
+    "neighbourhood": 3,
+    "image_scoring": "nn"
+  },
+  "protocol": {
+    "split_csv": "split_csv/1cls.csv",
+    "image_size": 256,
+    "val_fraction": 0.1,
+    "threshold_quantile": 0.99,
+    "pro_fpr_limit": 0.3,
+    "blur_sigma": 4.0,
+    "seed": 0
+  },
+  "data": {
+    "n_fit": 814,
+    "n_val": 90,
+    "n_test": 200,
+    "n_test_anomalous": 100
+  },
+  "val_map_median": {
+    "default": 0.9849918484687805
+  },
+  "fit": {
+    "n_train": 814,
+    "patches_total": 833536,
+    "bank_patches": 83353,
+    "dim": 384,
+    "bank_mb": 122.1,
+    "grid": [
+      32,
+      32
+    ],
+    "extract_seconds": 1.42,
+    "coreset_seconds": 146.74,
+    "gather_seconds": 1.15,
+    "seconds": 149.304,
+    "ram_peak_mb": 1769.6,
+    "commit_peak_mb": 2617.9,
+    "system_ram_available_min_mb": 6587.5,
+    "system_commit_available_min_mb": 4305.0,
+    "gpu_peak_allocated_mb": 355.0,
+    "gpu_peak_reserved_mb": 376.0,
+    "loaded_from_checkpoint": true
+  },
+  "resources": {
+    "val": {
+      "seconds": 2.679,
+      "ram_peak_mb": 1467.9,
+      "commit_peak_mb": 2289.1,
+      "system_ram_available_min_mb": 6308.1,
+      "system_commit_available_min_mb": 4509.1,
+      "gpu_peak_allocated_mb": 296.2,
+      "gpu_peak_reserved_mb": 344.0
+    },
+    "test": {
+      "seconds": 5.526,
+      "ram_peak_mb": 1505.3,
+      "commit_peak_mb": 2397.6,
+      "system_ram_available_min_mb": 6296.5,
+      "system_commit_available_min_mb": 4371.5,
+      "gpu_peak_allocated_mb": 272.3,
+      "gpu_peak_reserved_mb": 302.0,
+      "batch_size": 1,
+      "latency_ms_median": 27.314050001223222,
+      "latency_ms_p95": 29.205669999828388,
+      "latency_ms_mean": 27.55915649990129
+    },
+    "model_mb": 122.1,
+    "baseline_commit_mb": 1108.7,
+    "process_peak_ram_mb": 1505.7,
+    "process_peak_commit_mb": 2397.6,
+    "metrics": {
+      "seconds": 1.378,
+      "ram_peak_mb": 762.2,
+      "commit_peak_mb": 740.3,
+      "system_ram_available_min_mb": 7244.6,
+      "system_commit_available_min_mb": 6251.9
+    }
+  },
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "numpy": "2.5.5"
+  },
+  "provenance": {
+    "code_sha256": "73e954f58d5d859617170f9e6327250278bc962fbc66168d34a9524caec9d85b",
+    "code_files": 23,
+    "protocol_sha256": "ca80b34f799dc635b7b319362ffa3cd82dab1da6102f53d4db3003dadc0415b0"
+  },
+  "started": "2026-12-20 14:44:32",
+  "finished": "2026-12-20 14:44:42",
+  "thresholds": {
+    "default": {
+      "image": 1.955710014104843,
+      "pixel": 1.9008474445343015,
+      "val_map_median": 0.9849918484687805
+    }
+  },
+  "results": {
+    "default": {
+      "image": {
+        "auroc": 0.9373999999999999,
+        "ap": 0.9264784538862341,
+        "threshold": 1.955710014104843,
+        "f1": 0.553191489361702,
+        "precision": 0.9512195121951219,
+        "recall": 0.39,
+        "fpr": 0.02,
+        "tp": 39,
+        "fp": 2,
+        "fn": 61,
+        "tn": 98
+      },
+      "pixel": {
+        "threshold": 1.9008474445343015,
+        "f1": 0.7946913560228949,
+        "precision": 0.7866807916405836,
+        "recall": 0.8028667376525513,
+        "fpr": 0.001018690947639362,
+        "tp": 49011,
+        "fp": 13290,
+        "fn": 12034,
+        "tn": 13032865,
+        "auroc": 0.9965290005656501,
+        "ap": 0.8542809497929732,
+        "aupro": 0.9162140887006869,
+        "aupro_fpr_limit": 0.3,
+        "n_regions": 270
+      }
+    }
+  },
+  "cache_version": 1,
+  "provenance_at_evaluation": {
+    "code_sha256": "73e954f58d5d859617170f9e6327250278bc962fbc66168d34a9524caec9d85b",
+    "code_files": 23,
+    "protocol_sha256": "ca80b34f799dc635b7b319362ffa3cd82dab1da6102f53d4db3003dadc0415b0"
+  },
+  "evaluated": "2026-12-20 14:44:46"
+}

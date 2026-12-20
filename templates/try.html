@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try your own image | Industrial Anomaly Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Industrial Anomaly Detection</h1>
+    <p class="subtitle">PatchCore ResNet18 &nbsp;|&nbsp; VisA Dataset</p>
+    <nav>
+      <a href="{{ url_for('index') }}">&larr; Back to the project page</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Try your own image</h2>
+  <p class="warning"><strong>Exploratory demonstration.</strong> Results on this page are not part of the official
+    evaluation and are not saved. The official results are on the project page.</p>
+  <p>Choose the product category your image shows, then upload a photo. The category's trained model
+    scores the image and shows where it finds anything unusual. Each model has learned only normal examples of
+    its own product, so use a photo of that product, taken in a similar way to the VisA images (similar camera
+    angle, lighting and background). On other kinds of image the score has no meaning.</p>
+
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('try_image') }}" class="picker">
+    <p>
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        {% for c in categories %}<option value="{{ c }}"{% if c == category %} selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+    </p>
+    <p>
+      <label for="image">Image</label>
+      <input type="file" id="image" name="image" accept="image/*" required>
+    </p>
+    <p><button type="submit">Analyse image</button></p>
+  </form>
+  <p class="note">The first analysis takes up to about a minute while the model loads; later ones take a few seconds.
+    Changing category reloads the model.</p>
+
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+</section>
+
+{% if result %}
+<section>
+  <h2>Result: {{ result.category }}</h2>
+  <p class="verdict {{ 'flagged' if result.flagged else 'normal' }}">
+    {% if result.flagged %}Flagged as anomalous{% else %}Not flagged (looks normal){% endif %}
+  </p>
+  <table class="facts">
+    <tr><th>Anomaly score</th><td>{{ "%.3f"|format(result.score) }}</td></tr>
+    <tr><th>Threshold</th><td>{{ "%.3f"|format(result.threshold) }} &nbsp;<span class="note">(the 99th percentile of
+      held-out normal training images; scores above it are flagged)</span></td></tr>
+    <tr><th>Model time</th><td>{{ result.ms }} ms on the {{ 'GPU' if result.device == 'cuda' else 'CPU' }}</td></tr>
+  </table>
+  <div class="pair">
+    <figure>
+      <img src="data:image/png;base64,{{ result.input_png }}" alt="Uploaded image as seen by the model">
+      <figcaption>Your image, resized to 256&times;256 as the model sees it</figcaption>
+    </figure>
+    <figure>
+      <img src="data:image/png;base64,{{ result.overlay_png }}" alt="Anomaly map">
+      <figcaption>Anomaly map (red = unusual), on the same colour scale as the saved figures</figcaption>
+    </figure>
+  </div>
+  <p class="note">For reference, this category's model reached an image AUROC of {{ "%.3f"|format(row.img_auroc) }}
+    on the official test set. A single score can still be wrong, especially for images unlike the VisA photos.</p>
+</section>
+{% endif %}
+
+</main>
+
+<footer>
+  <div class="wrap">Industrial Anomaly Detection &middot; university project demonstration</div>
+</footer>
+
+</body>
+</html>

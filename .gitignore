@@ -1,0 +1,35 @@
+# Model checkpoints are shared separately (see CHECKPOINTS_MANIFEST.md); 7 exceed GitHub's 100 MiB limit.
+checkpoints/*
+!checkpoints/README.md
+*.pt
+*.pth
+*.ckpt
+
+# Local settings (may contain machine-specific paths)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Datasets and outputs that do not belong here
+VisA/
+*.npy
+*.npz
+*.zip
+*.tar
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
