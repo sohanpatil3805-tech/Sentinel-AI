@@ -15,6 +15,9 @@ cache/
 portable_patchcore_pkg/
 portable_patchcore_pkg.zip
 spot-diff/
+# New model fits and their results (only the README is shared)
+experiments/*
+!experiments/README.md
 
 # ---- Local settings (machine-specific paths; never commit) ----
 .env
